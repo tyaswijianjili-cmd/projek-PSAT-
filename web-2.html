@@ -1,0 +1,4386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carbon Footprint Calculator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+.hasil{
+margin-top:15px;
+padding:10px;
+background:#ecf0f1;
+border-radius:5px;
+}
+
+.timer{
+font-size:32px;
+text-align:center;
+color:red;
+font-weight:bold;
+margin:15px 0;
+}
+
+textarea,
+input{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:10px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+textarea{
+min-height:120px;
+}
+.box button{
+padding:12px 25px;
+border:none;
+border-radius:10px;
+background:#2e7d32;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.box button:hover{
+background:#1b5e20;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f4f7f4;
+}
+
+.hero-content h1{
+font-size:4rem;
+font-weight:700;
+text-shadow:2px 2px 10px rgba(0,0,0,.5);
+}
+
+.hero-content p{
+font-size:1.3rem;
+text-shadow:1px 1px 5px rgba(0,0,0,.5);
+}
+
+.sejarah-card{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.sejarah-card img{
+max-width:100%;
+}
+
+.sejarah-card p{
+line-height:1.8;
+text-align:justify;
+text-indent:30px;
+}
+
+.sejarah-card h2,
+.sejarah-card h3{
+color:#009688;
+margin-bottom:15px;
+}
+
+.sejarah-card h3{
+color:#009688;
+margin-bottom:15px;
+}
+
+.sejarah-table{
+width:100%;
+border-collapse:collapse;
+margin-top:10px;
+}
+
+.sejarah-table th{
+background:#7ed6c1;
+color:white;
+padding:12px;
+border:1px solid #ddd;
+}
+
+.sejarah-table td{
+background:#dffcf6;
+padding:12px;
+border:1px solid #ddd;
+vertical-align:top;
+}
+
+p{
+text-indent:15px;
+text-align:justify;
+line-height:1.8;
+}
+
+/* HALAMAN REGISTER */
+
+#registerPage{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#f4f4f4;
+padding:20px;
+}
+
+.register-box{
+background:white;
+width:100%;
+max-width:700px;
+padding:40px;
+border-radius:25px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.register-box h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.register-box p{
+font-size:18px;
+margin-bottom:20px;
+}
+
+.register-box ol{
+margin-left:25px;
+line-height:2;
+margin-bottom:25px;
+}
+
+.register-box input{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:10px;
+font-size:16px;
+}
+
+.register-box button{
+width:100%;
+padding:15px;
+background:#2e7d32;
+color:white;
+border:none;
+border-radius:10px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.register-box button:hover{
+background:#1b5e20;
+}
+
+/* WEBSITE UTAMA */
+#mainWebsite{
+display:none;
+}
+
+/* HEADER */
+
+.hero{
+height:400px;
+background:
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url('https://images.unsplash.com/photo-1511497584788-876760111969');
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+}
+
+.hero-content h1{
+font-size:3rem;
+margin-bottom:10px;
+}
+
+.hero-content p{
+font-size:1.2rem;
+}
+
+/* NAVBAR */
+
+.navbar{
+background:#2e7d32;
+padding:15px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.navbar button{
+padding:12px 25px;
+border:none;
+border-radius:10px;
+background:white;
+color:#2e7d32;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.navbar button:hover{
+transform:translateY(-3px);
+}
+
+/* CONTENT */
+
+#content{
+max-width:1200px;
+margin:auto;
+padding:30px;
+}
+
+.box{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+line-height:1.8;
+}
+
+.box h2{
+color:#2e7d32;
+margin-bottom:15px;
+}
+
+/* MAPEL */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:20px;
+text-align:center;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.card:hover{
+background:#e8f5e9;
+transform:translateY(-5px);
+}
+
+.card h3{
+color:#2e7d32;
+}
+
+#materiMapel{
+display:none;
+margin-top:30px;
+}
+
+.card{
+background:#eef3f1;
+padding:25px;
+border-radius:15px;
+}
+
+.card h1{
+text-align:center;
+color:#555;
+margin-bottom:25px;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+margin-top:15px;
+font-weight:bold;
+color:#444;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+th{
+background:#dfe7e3;
+padding:12px;
+}
+
+td{
+text-align:center;
+padding:12px;
+border-bottom:1px solid #ddd;
+}
+
+
+.calculator-card {
+    background:#f5f5f5;
+    border-radius: 28px;
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.step-indicators {
+    display: flex;
+    background:#f5f5f5;
+    border-bottom: 1px solid #e0e0e0;
+    flex-wrap: wrap;
+}
+
+.step-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 16px 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #616161;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.step-btn.active {
+    color: #2e7d32;
+    background:white;
+}
+
+.step-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #2e7d32;
+}
+
+.step-content {
+    display: none;
+    padding: 32px 28px;
+    animation: fadeIn 0.3s ease;
+}
+
+.step-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0;
+    transform: translateY(10px);}
+    to { opacity: 1; 
+    transform: translateY(0);}
+}
+
+.step-content h2 {
+    color: #1b5e20;
+    margin-bottom: 24px;
+    font-size: 1.8rem;
+    border-left: 5px solid #66bb6a;
+    padding-left: 15px;
+}
+
+.input-group {
+    margin-bottom: 24px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    color: #2c3e2f;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.info-text {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.75rem;
+    color: #6b6b6b;
+}
+
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.next-btn, .calculate-btn {
+    background: #2e7d32;
+    color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.next-btn:hover, .calculate-btn:hover {
+    background: #1b5e20;
+    transform: translateY(-2px);
+}
+
+.prev-btn {
+    background:#e0e0e0;
+    color: #333;
+}
+
+.prev-btn:hover {
+    background:#cfcfcf;
+}
+
+.reset-btn {
+    background: #ff9800;
+    color: white;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.reset-btn:hover {
+    background:#fb8c00;
+}
+
+.results {
+    padding: 32px 28px;
+    background: #f9fff7;
+    border-top: 1px solid #d4e2d4;
+}
+
+.result-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.result-card {
+    background: white;
+    border-radius: 20px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+    border: 1px solid #dcf5dc;
+}
+
+.result-card h3 {
+    color: #2e7d32;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.result-card p {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1f3b21;
+}
+
+.total-result {
+    text-align: center;
+    margin: 20px 0;
+    padding: 20px;
+    background:#eef5ea;
+    border-radius: 28px;
+}
+
+.total-result h2 {
+    font-size: 1.7rem;
+    margin-bottom: 12px;
+}
+
+#totalCO2 {
+    color: #d32f2f;
+    font-weight: 800;
+}
+
+.level {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.level-rendah { color: #2e7d32; background: #c8e6c9; padding: 6px 15px;
+    border-radius: 40px; display: inline-block;}
+.level-sedang { color:#f57c00; background:#ffe0b2; padding: 6px 15px;
+    border-radius: 40px; display: inline-block;}
+.level-tinggi { color: #c62828; background:#ffcdd2; padding: 6px 15px;
+    border-radius: 40px; display: inline-block;}
+.level-sangat-tinggi { color: #b71c1c; background:#ffb3b3; padding: 6px 15px;
+    border-radius: 40px; display: inline-block;}
+
+.comparison {
+    background:#fff9e0;
+    padding: 12px;
+    border-radius: 20px;
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+.comparison p {
+    margin: 5px 0;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.subtitle{
+text-align:center;
+color:#777;
+margin-bottom:30px;
+}
+
+.form-group{
+display:flex;
+justify-content:center;
+gap:10px;
+margin-bottom:30px;
+}
+
+.rendah{
+color:green;
+font-weight:bold;
+}
+
+.sedang{
+color:orange;
+font-weight:bold;
+}
+
+.tinggi{
+color:red;
+font-weight:bold;
+}
+
+.section{
+margin-top:50px;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.tips-card{
+background:#fff;
+padding:25px;
+border-radius:20px;
+box-shadow:0 4px 15px rgba(0,0,0,0.08);
+margin-top:40px;
+}
+
+.tip-item{
+background:#e8f5ec;
+border-left:8px solid #2fb463;
+padding:20px;
+margin-bottom:18px;
+border-radius:10px;
+}
+
+.quote{
+text-align:center;
+font-style:italic;
+margin-top:30px;
+}
+
+@media (max-width: 640px) {
+    .step-content {
+        padding: 24px 18px;
+    }
+
+    .step-btn {
+        font-size: 0.8rem;
+        padding: 12px 6px;
+    }
+
+    .result-categories {
+        grid-template-columns: 1fr;
+    }
+
+    .total-result h2 {
+        font-size: 1.3rem;
+    }
+}
+
+table th,
+table td {
+    text-align: left;
+}
+
+.back-btn{
+    background:#2e7d32 !important;
+    color:white !important;
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.back-btn:hover{
+    background:#1b5e20 !important;
+}
+
+</style>
+</head>
+<body>
+
+<!-- HALAMAN DAFTAR -->
+
+<div id="registerPage">
+
+<div class="register-box">
+
+<h1>account registration</h1>
+
+<p>follow these steps to access the web:</p>
+
+<ol>
+<li>go to the registration page on our website.</li>
+<li>enter your full name.</li>
+<li>enter active email.</li>
+<li>create a secure password.</li>
+<li>click the register button.</li>
+</ol>
+
+<input type="text" id="nama" placeholder="Full Name">
+
+<input type="email" id="email" placeholder="Active Email">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="masukWebsite()">
+Login
+</button>
+
+</div>
+
+</div>
+
+<!-- WEBSITE UTAMA -->
+
+<div id="mainWebsite">
+
+<header class="hero">
+<div class="hero-content">
+<h1>🌱 Carbon Footprint Calculator</h1>
+<p>Digital Solution for Green Earth</p>
+</div>
+</header>
+
+<nav class="navbar">
+<button onclick="showHome()">🏠 Home</button>
+<button onclick="showProfil()">👤 Profile</button>
+<button onclick="showMapel()">📚 Subjects</button>
+</nav>
+
+<div id="content"></div>
+
+</div>
+
+<script>
+
+const materi={
+
+pai:{
+judul:"PABP (Pendidikan Agama Islam dan Budi Pekerti)",
+isi:"<b>Narasi Konten Pesan Etis/Khotbah Lingkungan</b><br><br>&nbsp;&nbsp;&nbsp;&nbsp;Sebagai manusia, kita diciptakan Allah SWT sebagai khalifah di bumi yang memiliki tanggung jawab untuk menjaga dan merawat alam. Dalam Al-Qur'an Surah Al-A'raf ayat 56, Allah SWT berfirman:<br><br><center>وَلَا تُفْسِدُوْا فِى الْاَرْضِ بَعْدَ اِصْلَاحِهَا وَادْعُوْهُ خَوْفًا وَّطَمَعًاۗ اِنَّ رَحْمَتَ اللّٰهِ قَرِيْبٌ مِّنَ الْمُحْسِنِيْنَ<br><br><i>\"Dan janganlah kamu berbuat kerusakan di bumi setelah (diciptakan) dengan baik. Berdoalah kepada-Nya dengan rasa takut dan penuh harap. Sesungguhnya rahmat Allah sangat dekat kepada orang yang berbuat kebaikan.\"</i></center><br><br>&nbsp;&nbsp;&nbsp;&nbsp;Ayat tersebut mengajarkan bahwa setiap manusia wajib menjaga kelestarian lingkungan dan tidak melakukan perbuatan yang merusak ekosistem. Alam yang bersih, hijau, dan lestari merupakan karunia Allah yang harus dijaga demi keberlangsungan hidup semua makhluk.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Di era modern saat ini, salah satu bentuk kerusakan lingkungan yang sering terjadi adalah perilaku boros dalam menggunakan energi. Penggunaan listrik secara berlebihan, membiarkan lampu dan peralatan elektronik menyala tanpa diperlukan, serta penggunaan bahan bakar yang tidak bijak merupakan contoh perilaku israf atau berlebih-lebihan. Oleh karena itu, setiap muslim hendaknya membiasakan hidup hemat dan menggunakan energi sesuai kebutuhan. Menghemat energi tidak hanya memberikan manfaat ekonomi, tetapi juga membantu mengurangi emisi karbon yang menjadi salah satu penyebab pemanasan global.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Sebagai pengingat, terdapat beberapa pesan moral yang dapat diterapkan dalam kehidupan sehari-hari, yaitu hemat energi sebagai bentuk rasa syukur kepada Allah SWT, menjaga lingkungan sebagai amanah Allah demi kesejahteraan generasi sekarang dan masa depan, serta menggunakan energi secara bijak untuk mengurangi emisi karbon.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Dalam proses pembuatan aplikasi kalkulator karbon ini, saya juga berusaha menjunjung tinggi nilai kejujuran, tanggung jawab, dan kerja keras. Seluruh proses perancangan, penulisan kode, serta penyusunan konten dilakukan dengan mengutamakan hasil karya sendiri serta tidak melakukan plagiasi terhadap karya pihak lain. Sikap tersebut merupakan wujud integritas yang harus dimiliki setiap pelajar.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Melalui pembuatan kalkulator karbon digital ini, saya menjadi lebih sadar bahwa aktivitas sehari-hari dapat memengaruhi lingkungan. Proyek ini mengajarkan pentingnya menghemat energi dan mengurangi emisi karbon. Bagi saya, menjaga lingkungan merupakan salah satu bentuk ibadah dan tanggung jawab sebagai manusia untuk merawat bumi yang telah Allah SWT ciptakan. Dengan demikian, menjaga bumi bukan sekadar tanggung jawab sosial, tetapi juga bentuk rasa syukur dan pengabdian kepada Allah SWT."
+},
+
+
+ppkn:{
+judul:"Pendidikan Pancasila - Logbook Pembagian Peran & Manajemen Konflik",
+isi:`
+
+<h3 style="text-align:left;">1. Musyawarah Mufakat</h3><br>
+
+<p style="text-align:left;">
+    <b>Notulen Rapat Penentuan Konsep Web Tim</b><br>
+
+    <b>Agenda:</b> Penentuan konsep dan pembagian tugas pembuatan web<br>
+    <b>Hari/Tanggal:</b> Rabu, 3 Juni 2026<br>
+    <b>Waktu:</b> 07.00–15.00 WIB<br>
+    <b>Tempat:</b> SMKN 4 Kendal, Brangsong<br>
+    <b>Pimpinan Rapat:</b> Pratiwi Febia Nayli (Ketua Kelompok)<br>
+    <b>Notulis:</b> Syafa Azzaena<br><br>
+</p>
+
+<p style="text-align:left;">
+    <b>Anggota Tim:</b><br>
+    - Angel Saputri Laudya Lestari<br>
+    - Nur Aini Wahyu Novita<br>
+    - Pratiwi Febia Nayli<br>
+    - Sabrina Fitria Rahma<br>
+    - Syafa Azzaena<br>
+    - Tyas Wiji Anjeli<br><br>
+</p>
+
+<p style="text-align:left;">
+    <b>Jalannya Musyawarah:</b><br>
+</p>
+    <p>
+        Rapat dimulai dengan pembahasan pembagian tugas untuk pembuatan website 12 mata pelajaran. Dalam diskusi, setiap anggota menyampaikan pendapatnya. Namun sempat terjadi perbedaan pendapat karena ada beberapa anggota yang ingin memilih mata pelajaran Bahasa Jawa.
+    </p><br>
+
+<p style="text-align:left;">
+    <b>Keputusan Mufakat:</b><br>
+</p>
+<p>
+Untuk menjaga kebersamaan dan menghindari perdebatan lebih lanjut, kelompok sepakat menggunakan cara yang adil yaitu sistem undian (spin wheel) dalam pembagian mata pelajaran.
+</p><br>
+
+<p style="text-align:left;">
+    <b>Hasil Keputusan:</b><br>
+</p>
+<p>
+Seluruh anggota menerima hasil undian dengan terbuka dan tetap menjaga kerja sama demi kelancaran proyek website.
+</p><br>
+
+
+<hr><br>
+
+<h3 style="text-align:left;">2. Pembagian Peran Adil (Matriks Tugas Kelompok)</h3>
+
+<table border="1" cellpadding="10" cellspacing="0" width="100%">
+<tr>
+<th>Nama</th>
+<th>Tugas</th>
+</tr>
+
+<tr>
+<td>Syafa Azzaena</td>
+<td>Membuat tampilan website serta mengisi materi PAI dan IPAS.</td>
+</tr>
+
+<tr>
+<td>Tyas Wiji Anjeli</td>
+<td>Membuat sistem kalkulator karbon, desain website, serta mengisi materi DPK PPLG dan Seni Budaya.</td>
+</tr>
+
+<tr>
+<td>Nur Aini Wahyu Novita</td>
+<td>Membuat flowchart sistem serta mengisi materi Informatika dan Sejarah.</td>
+</tr>
+
+<tr>
+<td>Sabrina Fitria Rahma</td>
+<td>Mengolah data emisi karbon, dokumentasi kegiatan, serta mengisi materi Matematika dan PPKn.</td>
+</tr>
+
+<tr>
+<td>Angel Saputri Laudya Lestari</td>
+<td>Menyusun isi materi dan istilah asing serta mengisi materi Bahasa Indonesia dan Bahasa Inggris.</td>
+</tr>
+
+<tr>
+<td>Pratiwi Febia Nayli</td>
+<td>Menginput dan mengelola materi website serta mengisi materi PJOK dan Bahasa Jawa.</td>
+</tr>
+</table>
+
+<br>
+
+<h3 style="text-align:left;">3. Gotong Royong Sistemis (Peer-Debugging)</h3>
+
+<p>
+Saat proses pembuatan website, kelompok kami beberapa kali mengalami error pada kode program sehingga tampilan website tidak berjalan sesuai rencana.
+</p>
+
+<p>
+Untuk menyelesaikan hal tersebut, seluruh anggota bekerja sama melakukan pengecekan secara bergantian. Ada yang memeriksa kode HTML, CSS, dan JavaScript, ada yang mencoba menjalankan ulang website, serta ada yang membantu mencari letak kesalahan.
+</p>
+
+<p>
+Melalui kerja sama dan saling membantu (peer-debugging), error akhirnya berhasil diperbaiki dan website dapat berjalan dengan baik kembali.
+</p><br>
+
+<style>
+
+.container {
+    max-width: 600px;
+    margin: auto;
+}
+
+/* semua kegiatan jadi satu arah (atas ke bawah) */
+.kegiatan {
+    margin-bottom: 25px;
+}
+
+/* layout foto + teks sejajar tapi tetap rapi */
+.item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* foto kiri */
+.foto {
+    width: 180px;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* teks kanan */
+.keterangan {
+    text-align: left;
+}
+
+/* khusus yang tanpa foto (Sabtu & Minggu) */
+.text-only {
+    text-align: left;
+}
+
+</style>
+
+<div class="container">
+
+<!-- RABU -->
+<div class="kegiatan">
+    <div class="item">
+        <img class="foto" src="https://files.catbox.moe/fx6xo4.jpg">
+        <div class="keterangan">
+            <p><strong>Hari :</strong> Rabu</p>
+            <p><strong>Tanggal :</strong> 3 Juni 2026</p>
+            <p><strong>Agenda :</strong> Menentukan konsep web dan pembagian tugas.</p>
+        </div>
+    </div>
+</div>
+
+<!-- KAMIS -->
+<div class="kegiatan">
+    <div class="item">
+        <img class="foto" src="https://files.catbox.moe/89ug3a.jpg">
+        <div class="keterangan">
+            <p><strong>Hari :</strong> Kamis</p>
+            <p><strong>Tanggal :</strong> 4 Juni 2026</p>
+            <p><strong>Agenda :</strong> Membuat tampilan web dan mencari materi.</p>
+        </div>
+    </div>
+</div>
+
+<!-- JUMAT -->
+<div class="kegiatan">
+    <div class="item">
+        <img class="foto" src="https://files.catbox.moe/8aqiyk.jpeg">
+        <div class="keterangan">
+            <p><strong>Hari :</strong> Jumat</p>
+            <p><strong>Tanggal :</strong> 5 Juni 2026</p>
+            <p><strong>Agenda :</strong> Masih melanjutkan tampilan web, mencari materi, dan menggabungkan codingan.</p>
+        </div>
+    </div>
+</div>
+
+<!-- SABTU (tanpa foto) -->
+<div class="kegiatan">
+    <div class="text-only">
+        <p><strong>Hari :</strong> Sabtu</p>
+        <p><strong>Tanggal :</strong> 6 Juni 2026</p>
+        <p><strong>Agenda :</strong> Memasukkan materi dalam web.</p>
+    </div>
+</div>
+
+<!-- MINGGU (tanpa foto) -->
+<div class="kegiatan">
+    <div class="text-only">
+        <p><strong>Hari :</strong> Minggu</p>
+        <p><strong>Tanggal :</strong> 7 Juni 2026</p>
+        <p><strong>Agenda :</strong> Masih memasukkan materi ke dalam web dan finishing membuat web.</p>
+    </div>
+</div>
+
+<!-- SENIN -->
+<div class="kegiatan">
+    <div class="item">
+        <img class="foto" src="https://files.catbox.moe/3gxton.jpg">
+        <div class="keterangan">
+            <p><strong>Hari :</strong> Senin</p>
+            <p><strong>Tanggal :</strong> 8 Juni 2026</p>
+            <p><strong>Agenda :</strong> Membuat PPT.</p>
+        </div>
+    </div>
+</div>
+
+</div>
+
+
+</div>
+
+<hr><br>
+
+<h3 style="text-align:left;">4. Tanggung Jawab Sosial</h3>
+
+<p>
+    Website kalkulator karbon dibuat untuk membantu masyarakat mengetahui jejak karbon dari aktivitas sehari-hari sehingga dapat meningkatkan kesadaran dalam menjaga lingkungan dan mengurangi pencemaran.
+</p>
+
+<p>
+    Proyek ini sejalan dengan Pasal 28H ayat (1) UUD NRI Tahun 1945 yang menyatakan bahwa setiap orang berhak memperoleh lingkungan hidup yang baik dan sehat.
+</p>
+
+<p>
+    Selain itu, proyek ini juga mendukung Pasal 67 Undang-Undang Nomor 32 Tahun 2009 tentang Perlindungan dan Pengelolaan Lingkungan Hidup, yang menegaskan bahwa setiap orang berkewajiban memelihara kelestarian fungsi lingkungan hidup serta mengendalikan pencemaran dan kerusakan lingkungan.
+</p>
+<br>
+
+<hr><br>
+
+<h3 style="text-align:left;">5. Manajemen Konflik</h3>
+
+<p>
+Dalam proses pengerjaan proyek, sempat terjadi perbedaan pendapat saat pembagian mata pelajaran 12 mapel, terutama pada mata pelajaran Bahasa Jawa yang diinginkan lebih dari satu anggota.
+</p>
+
+<p>
+Untuk menghindari konflik berkepanjangan, kelompok sepakat menggunakan solusi demokratis yaitu sistem undian (spin wheel). Semua anggota menerima hasil tersebut dengan sportif tanpa ada pihak yang dirugikan.
+</p>
+
+<p>
+Dengan cara ini, konflik dapat diselesaikan secara adil, transparan, dan tetap menjaga kekompakan tim hingga proyek selesai.
+</p>
+`
+},
+
+bindo:{
+judul:"Bahasa Indonesia - Teks Biografi Farwiza Farhan",
+isi:`
+<h2 style="text-align:center;font-size:32px;color:#009688;">
+Biografi Farwiza Farhan
+</h2>
+
+<p style="text-align:center;font-weight:bold;font-size:18px;margin-top:10px;">
+Farwiza Farhan
+</p>
+
+<div style="text-align:center;margin-top:25px;">
+<img src="https://tse3.mm.bing.net/th/id/OIP.dkNbTmL6j8cCufUt9tOrIAHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+alt="Farwiza Farhan"
+style="width:450px;max-width:90%;border-radius:20px;">
+
+<p style="text-align:justify;text-indent:30px;">
+Farwiza Farhan adalah seorang aktivis lingkungan hidup dan konservasionis asal Indonesia yang lahir di Banda Aceh pada tahun 1986. Ia dikenal luas karena dedikasinya dalam melindungi Ekosistem Leuser, salah satu kawasan hutan hujan tropis terpenting di dunia yang berada di Aceh dan Sumatera Utara. Sejak kecil, Farwiza memiliki kepedulian yang tinggi terhadap alam dan lingkungan. Melalui pendidikan serta pengalaman yang dimilikinya, ia memilih untuk mengabdikan hidupnya pada upaya pelestarian hutan dan keanekaragaman hayati Indonesia.
+</p><br>
+
+<p style="text-align:justify;text-indent:30px;">
+Perjalanan penting dalam kehidupan Farwiza dimulai ketika ia terlibat dalam berbagai kegiatan yang berkaitan dengan pengelolaan sumber daya alam dan konservasi lingkungan. Dari pengalaman tersebut, ia menyadari bahwa hutan Indonesia menghadapi banyak ancaman, seperti pembalakan liar, pembukaan lahan, dan pembangunan yang dapat merusak ekosistem. Kesadaran ini mendorongnya untuk berperan lebih aktif dalam upaya perlindungan lingkungan hidup.
+</p><br>
+
+<p style="text-align:justify;text-indent:30px;">
+Pada tahun 2012, Farwiza bersama beberapa rekannya mendirikan Yayasan Hutan, Alam, dan Lingkungan Aceh (HAkA). Organisasi ini berfokus pada perlindungan Ekosistem Leuser melalui penelitian, advokasi kebijakan, kampanye lingkungan, dan pemberdayaan masyarakat. Melalui HAkA, Farwiza terlibat dalam berbagai upaya penyelamatan hutan serta perlindungan habitat satwa langka seperti orangutan Sumatera, harimau Sumatera, gajah Sumatera, dan badak Sumatera.
+</p><br>
+
+<p style="text-align:justify;text-indent:30px;">
+Dedikasi dan kerja kerasnya mendapat pengakuan dari dunia internasional. Pada tahun 2016, Farwiza menerima penghargaan Whitley Award yang diberikan kepada tokoh konservasi berprestasi dari berbagai negara. Selain itu, ia juga masuk dalam daftar TIME 100 Next sebagai salah satu tokoh berpengaruh yang dinilai mampu membawa perubahan positif bagi lingkungan dan masyarakat. Berbagai penghargaan tersebut semakin memperkuat perannya sebagai pejuang pelestarian alam Indonesia.
+</p><br>
+
+<p style="text-align:justify;text-indent:30px;">
+Farwiza Farhan merupakan sosok inspiratif yang menunjukkan bahwa kepedulian terhadap lingkungan dapat memberikan dampak besar bagi masa depan bumi. Melalui dedikasi, keberanian, dan kerja kerasnya, ia berhasil menjadi salah satu tokoh penting dalam pelestarian hutan Indonesia. Kisah hidupnya memberikan pelajaran bahwa setiap orang dapat berkontribusi dalam menjaga lingkungan hidup, sehingga kelestarian alam dapat terus terjaga untuk generasi yang akan datang.
+</p>
+
+</div>
+
+<sty;
+`
+},
+
+pjok:{
+    judul:"PJOK (Pendidikan Jasmani, Olahraga, dan Kesehatan)",
+    isi: `
+<div class="container">
+
+<h1>Perbandingan Emisi Carbon</h1>
+<p class="subtitle">
+Analisis data, grafik persentase, beserta perbandingan emisi perjalanan
+</p>
+
+<div class="form-group">
+    <input type="number" id="jarak" placeholder="Masukkan data">
+    <span style="padding-top:12px;">km</span>
+    <button onclick="analisis()">Analisis</button>
+</div>
+
+<h2>Hasil Analisis Terakhir</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Moda Transportasi</th>
+            <th>Total Emisi (g CO₂)</th>
+            <th>Persentase Emisi</th>
+            <th>Tingkat Emisi</th>
+        </tr>
+    </thead>
+    <tbody id="hasil">
+    </tbody>
+</table>
+  <h2>Korelasi Ilmiah antara Penurunan Emisi Karbon, Udara Bersih, dan Kesehatan Masyarakat</h2>
+
+<div style="
+background:#f8fff8;
+border-left:5px solid #7ED957;
+padding:20px;
+margin-top:15px;
+border-radius:8px;
+line-height:1.8;
+color:#444;
+">
+
+<p>
+Berkurangnya emisi karbon dari kendaraan bermotor dan aktivitas pembakaran bahan bakar fosil dapat meningkatkan kualitas udara. Meskipun karbon dioksida (CO₂) bukan penyebab utama penyakit pernapasan, sumber emisinya sering menghasilkan polutan lain seperti partikulat halus (PM2.5), karbon monoksida (CO), dan nitrogen dioksida (NO₂) yang berbahaya bagi kesehatan.
+</p>
+
+<p>
+Ketika emisi menurun, konsentrasi polutan udara juga berkurang sehingga udara menjadi lebih bersih. Udara yang bersih membantu paru-paru bekerja lebih efektif dalam menyerap oksigen dan mengurangi risiko iritasi saluran pernapasan, asma, bronkitis, serta gangguan fungsi paru-paru.
+</p>
+
+<p>
+Peningkatan kualitas udara juga berdampak positif pada kesehatan jantung. Oksigen yang lebih mudah diserap tubuh membantu kerja jantung menjadi lebih efisien karena jantung tidak perlu memompa darah lebih keras untuk memenuhi kebutuhan oksigen jaringan tubuh. Selain itu, paparan polusi yang lebih rendah dapat mengurangi risiko tekanan darah tinggi, penyakit jantung koroner, dan stroke.
+</p>
+
+<p>
+Dengan demikian, terdapat korelasi ilmiah yang jelas: semakin rendah emisi karbon dan polutan udara, semakin baik kualitas udara yang dihirup masyarakat. Kondisi ini mendukung peningkatan kapasitas paru-paru, kesehatan sistem pernapasan, serta kesehatan jantung secara keseluruhan sehingga kualitas hidup masyarakat menjadi lebih baik.
+</p>
+
+</div>
+</div>
+
+<hr style="margin:50px 0;">
+
+<div class="section">
+
+<h1>Penerapan K3 Ergonomis di lab komputer</h1>
+
+<div style="display: flex; justify-content: center;">
+    <img
+        src="https://s3.miccapro.com/uploads/66ff52414ee614babecacd40___1728008766504-midiatama-copyright.png"
+        alt="Ilustrasi penerapan K3 ergonomis di laboratorium komputer"
+        style="max-width: 61%; height: auto;"
+    >
+</div>
+
+<h2>Video Penerapan K3 Ergonomis Saat di lab komputer</h2>
+
+<p>
+Klik tombol di bawah ini untuk menonton video tentang posisi kerja yang benar saat melakukan aktivitas coding di depan komputer.
+</p>
+
+<a href="https://youtu.be/bpQoWYjkewQ?si=bUaP2uRwAD2sg7QF"
+target="_blank">
+
+<button>🎥 Tonton Video K3 Ergonomis</button>
+
+</a>
+
+<h2>Materi K3 Ergonomis</h2>
+
+<p>
+Keselamatan dan Kesehatan Kerja (K3) ergonomis merupakan upaya menyesuaikan posisi tubuh, lingkungan kerja, dan peralatan yang digunakan agar aktivitas bekerja menjadi lebih aman, nyaman, dan sehat.
+</p>
+
+<h3>Posisi Ergonomis Saat Menggunakan Komputer</h3>
+
+<ul>
+<li>Duduk dengan punggung tegak dan bersandar pada kursi.</li>
+<li>Posisi mata sejajar dengan bagian atas monitor.</li>
+<li>Jarak mata dengan layar sekitar 50–70 cm.</li>
+<li>Bahu rileks dan tidak terangkat.</li>
+<li>Siku membentuk sudut sekitar 90 derajat.</li>
+<li>Pergelangan tangan lurus saat mengetik.</li>
+<li>Kedua kaki menapak rata di lantai.</li>
+<li>Pastikan pencahayaan ruangan cukup.</li>
+</ul>
+
+<h3>Manfaat Penerapan K3 Ergonomis</h3>
+
+<ul>
+<li>Mengurangi risiko nyeri leher dan punggung.</li>
+<li>Mencegah kelelahan mata.</li>
+<li>Meningkatkan kenyamanan saat bekerja.</li>
+<li>Menjaga produktivitas dan konsentrasi.</li>
+<li>Mengurangi risiko cedera akibat posisi kerja yang salah.</li>
+</ul>
+
+</div>
+
+<hr style="margin:50px 0;">
+
+<div class="section">
+
+<h1>Peregangan Otot Dinamis Saat Coding</h1>
+
+<h2>Video Peregangan Otot Dinamis 2 Menit</h2>
+
+<p>
+Klik tombol di bawah ini untuk menonton video peregangan otot dinamis yang dapat dilakukan setelah bekerja di depan komputer selama 45 menit.
+</p>
+
+<a href="https://youtu.be/GzxJZeHbmNU?si=FRcH4baOORYkgFoK"
+target="_blank">
+
+<button>🎬 Tonton Video Stretching 2 Menit</button>
+
+</a>
+
+<h2>Peregangan Otot Dinamis Saat Coding</h2>
+
+<p>
+Aktivitas coding yang dilakukan dalam waktu lama dapat menyebabkan kelelahan otot, nyeri leher, pegal pada bahu, dan ketegangan pada punggung.
+</p>
+
+<h3>Ringkasan Video Peregangan</h3>
+
+<p>
+Video menunjukkan beberapa gerakan peregangan sederhana yang dapat dilakukan di sela-sela aktivitas coding. Peregangan dimulai dari area leher, bahu, tangan, hingga punggung untuk mengurangi ketegangan otot akibat duduk terlalu lama.
+</p>
+
+<h3>Langkah Peregangan Saat Coding</h3>
+
+<ul>
+<li>Memutar leher perlahan ke kanan dan kiri.</li>
+<li>Memutar bahu ke depan dan ke belakang.</li>
+<li>Meregangkan lengan dan pergelangan tangan.</li>
+<li>Berdiri dan meregangkan punggung.</li>
+<li>Melakukan peregangan ringan selama 2 menit.</li>
+</ul>
+
+</div>
+
+<hr style="margin:50px 0;">
+
+<div class="tips-card">
+
+<h1>4. Tips Gaya Hidup Sehat Aktif Bebas Emisi</h1>
+
+<div class="tip-item">
+🚶 Jalan kaki atau bersepeda untuk perjalanan dekat.
+</div>
+
+<div class="tip-item">
+🚌 Gunakan transportasi umum untuk mengurangi emisi karbon.
+</div>
+
+<div class="tip-item">
+🏃 Aktif bergerak minimal 30 menit setiap hari.
+</div>
+
+<div class="tip-item">
+💻 Lakukan peregangan 2 menit setiap 45 menit saat coding.
+</div>
+
+<div class="tip-item">
+💧 Perbanyak minum air putih.
+</div>
+
+<div class="tip-item">
+😴 Tidur cukup 7–9 jam per hari.
+</div>
+
+<p class="quote">
+"Kenikmatan terbesar di dunia adalah sehat. Apapun yang kamu miliki tak akan bisa dinikmati tanpa tubuh yang bugar."
+</p>
+
+</div>
+
+<hr style="margin:50px 0;">
+
+<div class="section">
+
+<h1>Jurnal Checklist Observasi K3 & Tips Aktivitas Sehat</h1>
+
+<p>
+Isilah checklist berikut sesuai dengan kebiasaan yang telah dilakukan selama kegiatan belajar, coding, maupun aktivitas sehari-hari.
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>No</th>
+            <th>Aspek yang Diamati</th>
+            <th>Ya</th>
+            <th>Tidak</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+<tr>
+    <td>1</td>
+    <td>Duduk dengan posisi ergonomis saat menggunakan komputer</td>
+    <td><input type="checkbox" id="ya1" onclick="pilihSatu('ya1','tidak1')"></td>
+    <td><input type="checkbox" id="tidak1" onclick="pilihSatu('tidak1','ya1')"></td>
+</tr>
+
+<tr>
+    <td>2</td>
+    <td>Jarak mata dengan monitor sekitar 50–70 cm</td>
+    <td><input type="checkbox" id="ya2" onclick="pilihSatu('ya2','tidak2')"></td>
+    <td><input type="checkbox" id="tidak2" onclick="pilihSatu('tidak2','ya2')"></td>
+</tr>
+
+<tr>
+    <td>3</td>
+    <td>Melakukan peregangan setiap 45 menit</td>
+    <td><input type="checkbox" id="ya3" onclick="pilihSatu('ya3','tidak3')"></td>
+    <td><input type="checkbox" id="tidak3" onclick="pilihSatu('tidak3','ya3')"></td>
+</tr>
+
+<tr>
+    <td>4</td>
+    <td>Meminum air putih yang cukup selama bekerja</td>
+    <td><input type="checkbox" id="ya4" onclick="pilihSatu('ya4','tidak4')"></td>
+    <td><input type="checkbox" id="tidak4" onclick="pilihSatu('tidak4','ya4')"></td>
+</tr>
+
+<tr>
+    <td>5</td>
+    <td>Berjalan kaki atau bersepeda untuk aktivitas jarak dekat</td>
+    <td><input type="checkbox" id="ya5" onclick="pilihSatu('ya5','tidak5')"></td>
+    <td><input type="checkbox" id="tidak5" onclick="pilihSatu('tidak5','ya5')"></td>
+</tr>
+
+<tr>
+    <td>6</td>
+    <td>Mengurangi penggunaan kendaraan bermotor</td>
+    <td><input type="checkbox" id="ya6" onclick="pilihSatu('ya6','tidak6')"></td>
+    <td><input type="checkbox" id="tidak6" onclick="pilihSatu('tidak6','ya6')"></td>
+</tr>
+
+<tr>
+    <td>7</td>
+    <td>Melakukan aktivitas fisik minimal 30 menit per hari</td>
+    <td><input type="checkbox" id="ya7" onclick="pilihSatu('ya7','tidak7')"></td>
+    <td><input type="checkbox" id="tidak7" onclick="pilihSatu('tidak7','ya7')"></td>
+</tr>
+
+<tr>
+    <td>8</td>
+    <td>Tidur cukup 7–9 jam setiap hari</td>
+    <td><input type="checkbox" id="ya8" onclick="pilihSatu('ya8','tidak8')"></td>
+    <td><input type="checkbox" id="tidak8" onclick="pilihSatu('tidak8','ya8')"></td>
+</tr>
+
+</tbody>
+   
+</table>
+
+<h2 style="margin-top:25px;">Kesimpulan Observasi</h2>
+
+<p>
+Setelah melakukan observasi, saya memahami pentingnya penerapan K3 ergonomis saat menggunakan komputer serta pentingnya menerapkan gaya hidup sehat dan aktif untuk menjaga kesehatan tubuh sekaligus membantu mengurangi emisi karbon.
+</p>
+
+</div>
+
+`
+},
+
+sejarah:{
+judul:"🌍 Linimasa Historiografi Emisi",
+isi:`
+
+<div class="sejarah-card">
+
+<h3>Kronologi Perkembangan Revolusi Industri 1.0 - 4.0 dan Perkembangan Bahan Bakar Utama</h3>
+
+<table class="sejarah-table">
+
+<tr>
+<th>Era Revolusi Industri</th>
+<th>Periode</th>
+<th>Teknologi Utama</th>
+<th>Bahan Bakar Dominan</th>
+<th>Dampak terhadap Emisi</th>
+</tr>
+
+<tr>
+<td>Revolusi Industri 1.0</td>
+<td>1760–1840</td>
+<td>Mesin uap, pabrik tekstil</td>
+<td>Batu bara</td>
+<td>Awal peningkatan emisi CO₂ karena pembakaran batu bara dalam jumlah besar.</td>
+</tr>
+
+<tr>
+<td>Revolusi Industri 2.0</td>
+<td>1870–1914</td>
+<td>Listrik, produksi massal, mesin pembakaran dalam</td>
+<td>Batu bara dan minyak bumi</td>
+<td>Emisi meningkat karena penggunaan kendaraan bermotor dan industri besar.</td>
+</tr>
+
+<tr>
+<td>Revolusi Industri 3.0</td>
+<td>1970–2000</td>
+<td>Komputer, elektronik, otomatisasi</td>
+<td>Minyak bumi, gas alam, batu bara</td>
+<td>Konsumsi energi global meningkat seiring perkembangan teknologi dan industri modern.</td>
+</tr>
+
+<tr>
+<td>Revolusi Industri 4.0</td>
+<td>2000–sekarang</td>
+<td>Internet, AI, IoT, Big Data</td>
+<td>Listrik (masih banyak berasal dari bahan bakar fosil)</td>
+<td>Emisi tetap tinggi akibat kebutuhan energi pusat data, industri digital, dan konsumsi global.</td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="sejarah-card">
+
+<h3>Hubungan Kolonialisme, Industrialisasi, dan Ketimpangan Emisi Global</h3>
+
+<div style="overflow:auto;">
+
+<img src="https://chatgpt.com/backend-api/estuary/public_content/enc/eyJpZCI6Im1fNmEyMzg2ZWQ4ZTRjODE5MTlkZTI4Y2EyNmU5ODg2YzE6ZmlsZV8wMDAwMDAwMGQ0Njg3MjA3ODAwYWUwYWViNWQwODBjMCIsInRzIjoiMjA2MTAiLCJwIjoicHlpIiwiY2lkIjoiMSIsInNpZyI6IjllZjkxOGQ4M2E3Y2IwZjU1ZWQ0ZDllMzRkY2U0MGFiNDI3OTU1YzMyNDkzNTc5NDliZWUxYTk4YTlmMjM0NTQiLCJ2IjoiMCIsImdpem1vX2lkIjpudWxsLCJjcyI6bnVsbCwiY2RuIjpudWxsLCJmbiI6bnVsbCwiY2QiOm51bGwsImNwIjpudWxsLCJtYSI6bnVsbH0=="
+         alt="Pabrik Industri"
+         style="float:left; width:300px; margin-right:20px; margin-bottom:10px; border-radius:9px;">
+<p>
+Perkembangan kolonialisme bangsa-bangsa Eropa pada masa lalu berkaitan erat dengan lahirnya industrialisasi modern. Melalui penguasaan wilayah di Asia, Afrika, dan Amerika Latin, negara kolonial memperoleh bahan mentah murah yang digunakan untuk mendukung pertumbuhan industri di Eropa. Pada masa Revolusi Industri, negara seperti Inggris dan negara Eropa lainnya meningkatkan produksi dengan mesin uap berbahan bakar batu bara. Hal ini menyebabkan peningkatan besar dalam penggunaan energi fosil dan mulai terbentuknya emisi karbon dalam jumlah besar.
+</p>
+
+<p>
+Akibat proses industrialisasi yang panjang tersebut, negara maju saat ini memiliki akumulasi emisi yang jauh lebih tinggi dibanding negara lain. Emisi gas rumah kaca telah terakumulasi selama ratusan tahun dari aktivitas industri mereka. Sementara itu, banyak negara berkembang yang dulunya menjadi wilayah jajahan justru baru melakukan industrialisasi di era modern, sehingga kontribusi emisi historisnya lebih kecil. Namun, mereka tetap merasakan dampak perubahan iklim yang lebih berat, sehingga menciptakan ketimpangan tanggung jawab emisi global hingga saat ini.
+</p>
+
+</div>
+
+</div>
+
+<div class="sejarah-card">
+
+<h3>Jejak Langkah Industrialisasi Menuju Krisis Iklim</h3>
+
+<img src="https://chatgpt.com/backend-api/estuary/public_content/enc/eyJpZCI6Im1fNmEyMzg2NjYzZTJjODE5MTk0OTljNjBhZTk0MzhiOTQ6ZmlsZV8wMDAwMDAwMDJjZTg3MjA3ODhiNTYyZDNhYTNkODBiNCIsInRzIjoiMjA2MTAiLCJwIjoicHlpIiwiY2lkIjoiMSIsInNpZyI6IjM5MjgzODdjNWFkNzA0Nzc3ODRkNTcyOGRkNDg5MGUwY2NmNzlhOGZiOWE0YjNjOTBhNGQ5YTU5NGRhNjg3YTYiLCJ2IjoiMCIsImdpem1vX2lkIjpudWxsLCJjcyI6bnVsbCwiY2RuIjpudWxsLCJmbiI6bnVsbCwiY2QiOm51bGwsImNwIjpudWxsLCJtYSI6bnVsbH0="
+     alt="Pabrik Industri"
+     style="float:right; width:300px; margin-left:20px; margin-bottom:10px; border-radius:9px;">
+
+<p>
+Revolusi Industri yang dimulai pada abad ke-18 membawa perubahan besar dalam sejarah umat manusia. Mesin uap yang digerakkan oleh batu bara menjadi simbol awal kemajuan teknologi yang mendorong produksi massal dan pertumbuhan ekonomi. Namun, di balik kemajuan tersebut, mulai terjadi peningkatan penggunaan bahan bakar fosil yang menghasilkan emisi karbon dalam jumlah besar.
+</p>
+
+<p>
+Memasuki Revolusi Industri 2.0 dan 3.0, penggunaan minyak bumi dan listrik semakin mempercepat industrialisasi global. Negara-negara Barat yang lebih dahulu berkembang memanfaatkan sumber daya dari wilayah jajahan melalui praktik kolonialisme. Hal ini membuat pertumbuhan industri mereka semakin pesat, tetapi sekaligus meninggalkan jejak emisi karbon yang terus menumpuk hingga saat ini.
+</p>
+
+<p>
+Pada era modern atau Revolusi Industri 4.0, teknologi semakin canggih dengan hadirnya digitalisasi dan kecerdasan buatan. Namun, ketergantungan terhadap energi fosil masih belum sepenuhnya hilang, sehingga krisis iklim semakin nyata. Pemanasan global, cuaca ekstrem, dan kerusakan lingkungan menjadi bukti nyata akumulasi sejarah panjang industrialisasi.Dengan demikian, krisis iklim saat ini tidak dapat dilepaskan dari perjalanan sejarah industrialisasi dan kolonialisme. Pemahaman ini penting agar manusia dapat mencari solusi berkelanjutan untuk masa depan bumi.
+</p>
+
+
+<div style="clear:both;"></div>
+
+<br>
+
+<img src="https://chatgpt.com/backend-api/estuary/public_content/enc/eyJpZCI6Im1fNmEyMmNlNjE5Yjg4ODE5MWFkYjIxZjUzNTJjYjc0Njk6ZmlsZV8wMDAwMDAwMGM1ZDQ3MWY4OTAyYzNjN2NiODBiOWE1NSIsInRzIjoiMjA2MDkiLCJwIjoicHlpIiwiY2lkIjoiMSIsInNpZyI6ImE2NjRhOWZlODg1ZWQyMWI4Y2Y3NzdjNWRjOGFmN2IxZjFjODhmNzlkZmVmNGNlMGYzOTYyM2Y1ZDcxMjllZmUiLCJ2IjoiMCIsImdpem1vX2lkIjpudWxsLCJjcyI6bnVsbCwiY2RuIjpudWxsLCJmbiI6bnVsbCwiY2QiOm51bGwsImNwIjpudWxsLCJtYSI6bnVsbH0="
+alt="Timeline Revolusi Industri"
+style="display: block; margin: 50px auto; width: 900px; border-radius: 60px;">
+</div>
+
+`
+},
+
+seni:{
+judul:"Seni Budaya",
+isi:`
+    <div style="text-align:center;">
+        <img src="https://files.catbox.moe/87ik1t.jpg" alt="Foto Seni Budaya" style="max-width:100%; width:400px;">
+        <p  style="text-align:center;"><b>Tampilan awal pendaftaran</b></p>
+    </div><br>
+
+    <div style="text-align:center;">
+        <img src="https://files.catbox.moe/tr8j2n.png" alt="Foto Seni Budaya" style="max-width:100%; width:400px;">
+        <p  style="text-align:center;"><b>Tampilan beranda web</b></p>
+    </div><br>
+
+    <div style="text-align:center;">
+        <img src="https://files.catbox.moe/lygre5.jpg" alt="Foto Seni Budaya" style="max-width:100%; width:400px;">
+        <p  style="text-align:center;"><b>Tampilan profil web</b></p>
+    </div><br>
+
+    <div style="text-align:center;">
+        <img src="https://files.catbox.moe/tyl0nl.jpg" alt="Foto Seni Budaya" style="max-width:100%; width:400px;">
+        <p  style="text-align:center;"><b>Tampilan mapel web</b></p>
+    </div><br>
+`
+},
+
+mtk:{
+judul:"📐 Matematika",
+isi:`
+
+<div class="judul">
+    <p>
+        Barisan dan Deret Geometri — Aplikasi nyata:
+        Simulasi Emisi Karbon menggunakan fungsi linear dua variabel.
+    </p>
+</div>
+
+<div class="card">
+
+    <h1>🌱 Simulasi Emisi Karbon</h1>
+
+    <label>Jumlah Kendaraan (x)</label>
+    <input type="number" id="kendaraan" placeholder="Masukkan jumlah kendaraan">
+
+    <label>Penggunaan Listrik (y) kWh</label>
+    <input type="number" id="listrikMtk" placeholder="Masukkan penggunaan listrik">
+
+    <button onclick="hitungEmisiMtk()">Hitung Emisi</button>
+
+    <div class="hasil" id="hasilMtk">
+        Silakan masukkan data.
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Kendaraan</th>
+                <th>Listrik</th>
+                <th>Total Emisi</th>
+            </tr>
+        </thead>
+
+        <tbody id="tabelDataMtk">
+
+        </tbody>
+    </table>
+
+    <div style="
+        margin-top:20px;
+        padding:15px;
+        background:#f8fff1;
+        border-left:5px solid #4caf50;
+        border-radius:8px;
+        text-align:left;
+    ">
+        <h3 style="margin-top:0;color:#2e7d32;">
+            📘 Rumus Fungsi Linear Dua Variabel
+        </h3>
+
+        <p style="font-size:18px;">
+            <strong>E = 2,5x + 0,85y</strong>
+        </p>
+
+        <p><strong>Keterangan:</strong></p>
+        <ul>
+            
+            <li><strong>E</strong> = Total Emisi Karbon (kg CO₂)</li>
+            <li><strong>x</strong> = Jumlah Kendaraan</li>
+            <li><strong>y</strong> = Penggunaan Listrik (kWh)</li>
+            <li><strong>2,5</strong> = Faktor emisi kendaraan</li>
+            <li><strong>0,85</strong> = Faktor emisi listrik</li>
+            
+        </ul>
+
+        <p><strong>Contoh Perhitungan:</strong></p>
+
+        <p>
+            Jika jumlah kendaraan = 2 dan penggunaan listrik = 300 kWh,
+            maka:
+        </p>
+
+        <p style="text-align:left;">
+            E = 2,5(2) + 0,85(300)
+        </p>
+         <p style="text-align:left;">
+            E = 5 + 255
+        </p>
+         <p style="text-align:left;">
+            <strong>E = 260 kg CO₂</strong>
+        </p>
+    
+   <div style="text-align:center; margin:20px 0;">
+
+    <img src="https://files.catbox.moe/mcn1vs.jpg"
+         alt="Foto 1"
+         style="width:250px; border-radius:10px; display:block; margin:0 auto 15px auto;">
+
+    <img src="https://files.catbox.moe/gvnix3.jpg"
+         alt="Foto 2"
+         style="width:350px; border-radius:20px; display:block; margin:0 auto;">
+
+</div>
+    </div>
+
+</div>
+
+`
+},
+
+bing:{
+judul:"Bahasa Inggris - LKPD",
+isi: `
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#E3F2FD;
+    padding:20px;
+}
+
+.english-card{
+    max-width:1000px;
+    margin:auto;
+    background:#FFFFFF;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.15);
+}
+
+h1{
+    text-align:center;
+    color:#0D47A1;
+    margin-bottom:25px;
+}
+
+h2{
+    color:#1B5E20;
+    margin-top:25px;
+    margin-bottom:15px;
+}
+
+.container{
+    display:flex;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.card{
+    width:50%;
+    background:#F8F9FA;
+    padding:15px;
+    border-radius:15px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.1);
+}
+
+.header-label{
+    text-align:center;
+    font-weight:bold;
+    text-decoration:underline;
+    margin-bottom:12px;
+    color:#333;
+}
+
+.bubble{
+    padding:10px;
+    margin:6px 0;
+    border-radius:20px;
+    text-align:center;
+    font-weight:600;
+}
+
+.indo{
+    background:#BBDEFB;
+    color:#0D47A1;
+    border:2px solid #1976D2;
+}
+
+.eng{
+    background:#C8E6C9;
+    color:#1B5E20;
+    border:2px solid #43A047;
+}
+
+.instructions{
+    background:#E8F5E9;
+    border:2px solid #81C784;
+    padding:25px;
+    border-radius:20px;
+    line-height:1.8;
+}
+
+.instructions hr{
+    margin:10px 0;
+    border:none;
+    border-top:1px solid #A5D6A7;
+}
+
+@media(max-width:768px){
+    .container{
+        flex-direction:column;
+    }
+
+    .card{
+        width:100%;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="english-card">
+
+    <h1>📖 English Assignment</h1>
+
+    <h2>🌱 A. UI LOCALIZATION</h2>
+
+    <div class="container">
+
+        <div class="card">
+            <div class="header-label">Indonesia Term</div>
+
+            <div class="bubble indo">Beranda</div>
+            <div class="bubble indo">Masuk</div>
+            <div class="bubble indo">Daftar</div>
+            <div class="bubble indo">Nama Pengguna</div>
+            <div class="bubble indo">Kata Sandi</div>
+            <div class="bubble indo">Simpan</div>
+            <div class="bubble indo">Batal</div>
+            <div class="bubble indo">Cari</div>
+            <div class="bubble indo">Profil</div>
+            <div class="bubble indo">Keluar</div>
+        </div>
+
+        <div class="card">
+            <div class="header-label">English Translation</div>
+
+            <div class="bubble eng">Home</div>
+            <div class="bubble eng">Sign In / Log In</div>
+            <div class="bubble eng">Sign Up / Register</div>
+            <div class="bubble eng">Username</div>
+            <div class="bubble eng">Password</div>
+            <div class="bubble eng">Save</div>
+            <div class="bubble eng">Cancel</div>
+            <div class="bubble eng">Search</div>
+            <div class="bubble eng">Profile</div>
+            <div class="bubble eng">Sign Out / Log Out</div>
+        </div>
+
+    </div>
+
+    <h2>🌱 B. Writing User Instructions</h2>
+
+    <div class="instructions">
+
+        <p><strong>1.</strong> Analyze user needs and identify the main purpose of the website.</p>
+        <hr>
+
+        <p><strong>2.</strong> Plan the website features, navigation, and overall user experience.</p>
+        <hr>
+
+        <p><strong>3.</strong> Select the technologies and programming languages required for development.</p>
+        <hr>
+
+        <p><strong>4.</strong> Design the wireframe and arrange the page structure.</p>
+        <hr>
+
+        <p><strong>5.</strong> Build the website pages and implement the planned features.</p>
+        <hr>
+
+        <p><strong>6.</strong> Integrate text, images, videos, and other multimedia content.</p>
+        <hr>
+
+        <p><strong>7.</strong> Enhance the visual appearance with styling, responsive design, and interactive elements.</p>
+        <hr>
+
+        <p><strong>8.</strong> Perform functionality testing and check compatibility across devices and browsers.</p>
+        <hr>
+
+        <p><strong>9.</strong> Optimize performance, correct bugs, and finalize the website before deployment.</p>
+    </div>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#e8f5e9;
+    padding:30px;
+}
+
+.english-card{
+    max-width:1200px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+h1{
+    text-align:center;
+    color:#1b5e20;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#388e3c;
+    margin-bottom:25px;
+}
+
+.english-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.english-table th{
+    background:#2e7d32;
+    color:white;
+    padding:15px;
+}
+
+.english-table td{
+    border:1px solid #a5d6a7;
+    padding:12px;
+    text-align:justify;
+    vertical-align:top;
+}
+
+.english-table tr:nth-child(even){
+    background:#f1f8e9;
+}
+
+.english-table tr:hover{
+    background:#dcedc8;
+}
+</style>
+
+
+<h2 style="color:#2e7d32; font-weight:bold;">
+ 🌱C. About Us Page
+</h2>
+
+<br>
+<table style="width:100%; border-collapse:collapse;">
+    <tr style="background-color:#dfe8e2;">
+        <td style="padding:25px; text-align:justify; line-height:1.8;">
+            Carbon Footprint Calculator is a web application designed to help users measure and understand their carbon emissions from daily activities. The application is intended for students, teachers, and the general public who want to learn about environmental sustainability. It provides features such as carbon footprint calculation, environmental education materials, emission analysis, healthy lifestyle tips, and interactive learning content from various subjects. By using this application, users can identify the impact of their activities on the environment and find practical ways to reduce carbon emissions. Our goal is to promote environmental awareness and encourage a greener and more sustainable lifestyle.
+        </td>
+    </tr>
+</table>
+<br>
+<h2 style="color:#2e7d32; font-weight:bold;">
+ 🌱D. Technical Terms Related to Programming and Their Meanings in Indonesian
+</h2>
+<br>
+<table class="english-table">
+
+<tr>
+    <th>No.</th>
+    <th>Technical Term</th>
+    <th>Meaning in Indonesian</th>
+</tr>
+
+<tr>
+    <td>1</td>
+    <td>Algorithm</td>
+    <td>
+        Algoritma adalah serangkaian langkah yang tersusun secara logis dan sistematis untuk menyelesaikan suatu masalah dalam pemrograman. Algoritma membantu programmer merancang solusi sebelum menulis kode sehingga program menjadi lebih terstruktur dan efisien.
+    </td>
+</tr>
+
+<tr>
+    <td>2</td>
+    <td>Bug</td>
+    <td>
+        Bug adalah kesalahan atau cacat yang terdapat dalam program komputer sehingga menyebabkan aplikasi tidak berjalan sesuai dengan yang diharapkan. Bug dapat muncul karena kesalahan logika, kesalahan penulisan kode, maupun masalah lainnya selama proses pengembangan.
+    </td>
+</tr>
+
+<tr>
+    <td>3</td>
+    <td>Debugging</td>
+    <td>
+        Debugging adalah proses menemukan, menganalisis, dan memperbaiki bug dalam sebuah program. Kegiatan ini penting untuk memastikan program dapat berjalan dengan baik dan menghasilkan output yang benar.
+    </td>
+</tr>
+
+<tr>
+    <td>4</td>
+    <td>Syntax Error</td>
+    <td>
+        Syntax Error adalah kesalahan yang terjadi karena penulisan kode tidak sesuai dengan aturan bahasa pemrograman yang digunakan. Kesalahan ini biasanya akan terdeteksi sebelum program dijalankan.
+    </td>
+</tr>
+
+<tr>
+    <td>5</td>
+    <td>Runtime Error</td>
+    <td>
+        Runtime Error adalah kesalahan yang muncul saat program sedang dijalankan. Kesalahan ini dapat menyebabkan program berhenti atau tidak dapat menyelesaikan tugas yang diberikan.
+    </td>
+</tr>
+
+<tr>
+    <td>6</td>
+    <td>Logic Error</td>
+    <td>
+        Logic Error adalah kesalahan dalam logika program yang menyebabkan hasil tidak sesuai dengan yang diharapkan. Program tetap berjalan, tetapi menghasilkan output yang salah.
+    </td>
+</tr>
+
+<tr>
+    <td>7</td>
+    <td>Variable</td>
+    <td>
+        Variabel adalah tempat penyimpanan data sementara yang digunakan dalam program komputer. Nilainya dapat berubah sesuai kebutuhan selama program dijalankan.
+    </td>
+</tr>
+
+<tr>
+    <td>8</td>
+    <td>Function</td>
+    <td>
+        Function adalah sekumpulan kode yang digunakan untuk menjalankan tugas tertentu dalam program. Penggunaan function membuat kode lebih rapi dan mudah digunakan kembali.
+    </td>
+</tr>
+
+<tr>
+    <td>9</td>
+    <td>Loop</td>
+    <td>
+        Loop adalah struktur perulangan yang digunakan untuk menjalankan suatu perintah secara berulang hingga kondisi tertentu terpenuhi. Struktur ini membantu mengurangi penulisan kode yang berulang.
+    </td>
+</tr>
+
+<tr>
+    <td>10</td>
+    <td>Conditional Statement</td>
+    <td>
+        Conditional Statement adalah struktur percabangan yang digunakan untuk mengambil keputusan berdasarkan kondisi tertentu. Contohnya adalah penggunaan if, else, dan switch.
+    </td>
+</tr>
+
+<tr>
+    <td>11</td>
+    <td>Array</td>
+    <td>
+        Array adalah struktur data yang digunakan untuk menyimpan banyak nilai dalam satu variabel. Setiap elemen array memiliki indeks yang memudahkan akses data.
+    </td>
+</tr>
+
+<tr>
+    <td>12</td>
+    <td>Database</td>
+    <td>
+        Database adalah kumpulan data yang tersimpan secara terstruktur sehingga mudah untuk dikelola, dicari, dan diperbarui sesuai kebutuhan pengguna.
+    </td>
+</tr>
+
+<tr>
+    <td>13</td>
+    <td>API</td>
+    <td>
+        API atau Application Programming Interface adalah sekumpulan aturan yang memungkinkan dua aplikasi saling berkomunikasi dan bertukar data dengan mudah.
+    </td>
+</tr>
+
+<tr>
+    <td>14</td>
+    <td>Framework</td>
+    <td>
+        Framework adalah kerangka kerja yang menyediakan struktur dasar untuk membantu pengembangan aplikasi sehingga proses pembuatan program menjadi lebih cepat dan terorganisir.
+    </td>
+</tr>
+
+<tr>
+    <td>15</td>
+    <td>Compiler</td>
+    <td>
+        Compiler adalah perangkat lunak yang menerjemahkan kode sumber dari bahasa pemrograman tingkat tinggi menjadi bahasa mesin agar dapat dijalankan oleh komputer.
+    </td>
+</tr>
+
+<tr>
+    <td>16</td>
+    <td>Server</td>
+    <td>
+        Server adalah komputer atau sistem yang menyediakan layanan, data, atau sumber daya kepada perangkat lain melalui jaringan komputer.
+    </td>
+</tr>
+
+<tr>
+    <td>17</td>
+    <td>Client</td>
+    <td>
+        Client adalah perangkat atau aplikasi yang meminta layanan atau data dari server. Browser web merupakan salah satu contoh client yang sering digunakan.
+    </td>
+</tr>
+
+<tr>
+    <td>18</td>
+    <td>HTML</td>
+    <td>
+        HTML atau HyperText Markup Language adalah bahasa markup yang digunakan untuk membuat struktur dasar halaman web, seperti teks, gambar, tabel, dan tautan.
+    </td>
+</tr>
+
+<tr>
+    <td>19</td>
+    <td>CSS</td>
+    <td>
+        CSS atau Cascading Style Sheets adalah bahasa yang digunakan untuk mengatur tampilan halaman web, seperti warna, ukuran huruf, tata letak, dan berbagai elemen visual lainnya.
+    </td>
+</tr>
+
+<tr>
+    <td>20</td>
+    <td>JavaScript</td>
+    <td>
+        JavaScript adalah bahasa pemrograman yang digunakan untuk membuat halaman web menjadi lebih interaktif dan dinamis. Bahasa ini memungkinkan pembuatan animasi, validasi formulir, dan fitur modern lainnya.
+    </td>
+</tr>
+
+</table>
+   
+    </div>
+
+</div>
+
+`
+},
+
+informatika:{
+judul:"Informatika",
+isi:`
+<div class="informatika-page">
+
+<style>
+
+    .informatika-page *{
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+.informatika-page .container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.informatika-page .card{
+    background:white;
+    border-radius:25px;
+    padding:30px;
+}
+
+.informatika-page h1{
+    color:#4fb6b6;
+}
+
+.informatika-page table{
+    width:100%;
+}
+
+.informatika-page .header{
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    text-align:center;
+    margin-bottom:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.header h1{
+    color:#4fb6b6;
+    font-size:48px;
+}
+
+.header p{
+    color:#666;
+    margin-top:10px;
+}
+
+.card{
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    margin-bottom:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card h2{
+    color:#4fb6b6;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.box{
+    background:#eefdfa;
+    border-left:6px solid #74dbc6;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+    line-height:1.8;
+}
+
+.flowchart{
+    display:block;
+    margin:auto;
+    width:100%;
+    max-width:500px;
+    border-radius:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th{
+    background:#4fb6b6;
+    color:white;
+    padding:12px;
+}
+
+td{
+    border:1px solid #ddd;
+    padding:10px;
+}
+
+pre{
+    background:#eefdfa;
+    border-left:6px solid #74dbc6;
+    padding:15px;
+    border-radius:12px;
+    overflow-x:auto;
+    line-height:1.8;
+}
+
+.footer{
+    text-align:center;
+    color:white;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+@media(max-width:768px){
+
+.header h1{
+    font-size:34px;
+}
+
+.card{
+    padding:20px;
+}
+
+}
+</style>
+
+<div class="informatika-page">
+<div class="container">
+
+<div class="header">
+<h1>💻 INFORMATIKA</h1>
+<p style="text-align: center;">Computational Thinking - Kalkulator Karbon</p>
+</div>
+
+<!-- 1 DEKOMPOSISI -->
+
+<div class="card">
+
+<h2 style="text-align: left;">🧩 1. Dekomposisi Masalah</h2>
+
+<div class="box">
+<h3 style="text-align: left;">📥 Input</h3>
+<ul style="text-align: left;">
+<li>Nama</li>
+<li>Email</li>
+<li>Password</li>
+<li>Pilihan Menu</li>
+<li>Data Transportasi</li>
+<li>Data Energi Rumah</li>
+<li>Data Makanan</li>
+<li>Data Belanja</li>
+</ul>
+</div>
+
+<div class="box">
+<h3 style="text-align: left;">⚙️ Proses</h3>
+<ul style="text-align: left;">
+<li>Membuka Website Kalkulator Karbon</li>
+<li>Validasi Data Pengguna</li>
+<li>Login ke Sistem</li>
+<li>Menampilkan Halaman Utama</li>
+<li>Mengolah Data Transportasi</li>
+<li>Mengolah Data Energi Rumah</li>
+<li>Mengolah Data Makanan</li>
+<li>Mengolah Data Belanja</li>
+<li>Menghitung Total Emisi Karbon</li>
+<li>Mengelompokkan Kategori Emisi</li>
+</ul>
+</div>
+
+<div class="box">
+<h3 style="text-align: left;">📤 Output</h3>
+<ul style="text-align: left;">
+<li>Halaman Home</li>
+<li>Informasi Website</li>
+<li>Profil Kelompok</li>
+<li>Hasil Perhitungan Jejak Karbon</li>
+<li>Kategori Emisi (Rendah, Sedang, Tinggi)</li>
+</ul>
+</div>
+
+</div>
+
+<!-- 2 FLOWCHART -->
+
+<div class="card">
+
+<h2 style="text-align: left;">📊 2. Rancangan Flowchart</h2>
+
+<img src="https://files.catbox.moe/m1ci0d.jpeg"
+alt="Flowchart Kalkulator Karbon"
+class="flowchart"><br>
+
+<div class="box">
+
+<h2>📚 Penjelasan Alur Penggunaan Aplikasi Pembelajaran Carbon Footprint</h2>
+
+<ol style="text-align: left;">
+
+    <li>
+        <strong>🚀 Mulai</strong>
+        Proses dimulai saat pengguna membuka aplikasi atau website Carbon Footprint Calculator.
+    </li>
+
+    <li>
+        <strong>🌐 Buka Website Carbon Footprint Calculator</strong><br>
+        Pengguna mengakses website melalui browser.
+    </li>
+
+    <li>
+        <strong>📝 Halaman Daftar Tampil</strong><br>
+        Sistem menampilkan halaman pendaftaran akun kepada pengguna.
+    </li>
+
+    <li>
+        <strong>👤 Isi Nama, Email, dan Password</strong><br>
+        Pengguna memasukkan data yang diperlukan untuk membuat akun.
+    </li>
+
+    <li>
+        <strong>✅ Data Lengkap?</strong><br>
+        Sistem memeriksa apakah seluruh data sudah diisi dengan lengkap.
+    </li>
+
+    <li>
+        <strong>🔑 Login Berhasil</strong><br>
+        Pengguna berhasil masuk ke sistem.
+    </li>
+
+    <li>
+        <strong>🏠 Masuk ke Halaman Utama</strong><br>
+        Sistem menampilkan halaman utama aplikasi.
+    </li>
+
+    <li>
+        <strong>📋 Pilih Menu</strong><br>
+        Pengguna memilih menu Home, Profil, atau Mata Pelajaran.
+    </li>
+
+    <li>
+        <strong>📖 Materi Dipilih?</strong><br>
+        Sistem memeriksa apakah pengguna sudah memilih materi.
+    </li>
+
+    <li>
+        <strong>📚 Tampilkan Materi Pembelajaran</strong><br>
+        Materi yang dipilih ditampilkan kepada pengguna.
+    </li>
+
+    <li>
+        <strong>🧠 Baca dan Pelajari Materi</strong><br>
+        Pengguna membaca dan mempelajari materi yang tersedia.
+    </li>
+
+    <li>
+        <strong>🎯 Selesai Belajar?</strong><br>
+        Sistem menanyakan apakah pengguna telah selesai mempelajari materi.
+    </li>
+
+    <li>
+     <strong>🏁 Selesai</strong><br>
+        Program atau sesi pembelajaran berakhir.
+    </li>
+</ol>
+
+<hr style="margin:30px 0; border:1px solid #ccc;">
+
+<h2 style="text-align:center; color:#4fb6b6;">
+📊 Flowchart Perhitungan Jejak Karbon
+</h2>
+
+<img src="https://files.catbox.moe/e20p2o.jpeg"
+alt="Flowchart Jejak Karbon"
+class="flowchart"><br>
+
+<div class="box">
+
+<h2>📚 Penjelasan Flowchart Perhitungan Jejak Karbon</h2>
+
+<ol style="text-align: left;">
+
+<li><strong>🟢 MULAI</strong><br>
+Proses penghitungan jejak karbon dimulai dari titik awal ini.
+</li>
+
+<li><strong>🌐 Buka Website Carbon Footprint Calculator</strong><br>
+Pengguna membuka situs penghitung jejak karbon melalui perangkat.
+</li>
+
+<li><strong>📄 Halaman Home Tampil</strong><br>
+Setelah situs terbuka, halaman utama akan muncul di layar secara otomatis.
+</li>
+
+<li><strong>📋 Klik Menu Mata Pelajaran DPK (Jejak Karbon)</strong><br>
+Pengguna memilih menu khusus untuk masuk ke fitur penghitungan jejak karbon.
+</li>
+
+<li><strong>🚗 Isi Data Transportasi</strong><br>
+Pengguna memasukkan informasi jarak tempuh, jenis kendaraan, penggunaan transportasi umum, dan perjalanan dengan pesawat ✈️. Klik tombol Next untuk melanjutkan.
+</li>
+
+<li><strong>🏠 Isi Data Energi Rumah</strong><br>
+Pengguna memasukkan data pemakaian listrik ⚡, LPG 🔥, dan jumlah penghuni rumah. Klik tombol Next untuk melanjutkan.
+</li>
+
+<li><strong>🥩 Isi Data Makanan</strong><br>
+Pengguna memasukkan data konsumsi daging sapi, ayam, dan susu 🥛. Klik tombol Next untuk melanjutkan.
+</li>
+
+<li><strong>🛍️ Isi Data Belanja</strong><br>
+Pengguna memasukkan data pembelian pakaian 👕, barang elektronik 📱, dan jumlah sampah plastik ♻️. Klik tombol Hitung untuk memproses data.
+</li>
+
+<li><strong>❓ Validasi Data</strong><br>
+Jika data belum lengkap → muncul peringatan “Masukkan semua data terlebih dahulu!”
+</li>
+
+<li><strong>⚙️ Sistem Menghitung Total Emisi Karbon</strong><br>
+Sistem mengolah semua data yang dimasukkan pengguna.
+</li>
+
+<li><strong>📈 Tampilkan Hasil</strong><br>
+Menampilkan hasil emisi:
+<ul>
+<li>Transportasi</li>
+<li>Energi</li>
+<li>Makanan</li>
+<li>Belanja</li>
+<li>Total CO₂</li>
+<li>Tingkat Emisi</li>
+</ul>
+</li>
+
+<li><strong>🔄 Ulang / Selesai</strong><br>
+Jika Ya → ulang dari awal<br>
+Jika Tidak → selesai
+</li>
+
+<li><strong>🔴 SELESAI</strong><br>
+Program selesai
+</li>
+
+</ol>
+
+</div>
+
+</div>
+
+<!-- 3 LOGIKA PERCABANGAN -->
+
+<div class="card">
+
+<h2 style="text-align: left;">🔀 3. Logika Percabangan (If-Else)</h2>
+
+<div class="box">
+
+<h3>🔑 Login</h3>
+
+<pre style="text-align: left;">
+IF data lengkap THEN
+    Login Berhasil
+    Masuk Halaman Utama
+ELSE
+    Tampilkan Pesan
+    "Lengkapi Data Terlebih Dahulu"
+END IF
+</pre>
+
+<h3>🌍 Kategori Jejak Karbon</h3>
+
+<pre style="text-align: left;">
+IF Total Emisi < 100 THEN
+    Kategori = "Rendah"
+ELSE IF Total Emisi < 300 THEN
+    Kategori = "Sedang"
+ELSE
+    Kategori = "Tinggi"
+END IF
+</pre>
+
+</div>
+
+</div>
+
+<!-- 4 TIPE DATA -->
+
+<div class="card">
+
+<h2 style="text-align: left;">🗂️ 4. Pemetaan Tipe Data</h2>
+
+<table>
+
+<tr>
+<th>Variabel</th>
+<th>Tipe Data</th>
+</tr>
+
+<tr><td>Nama</td><td>String</td></tr>
+<tr><td>Email</td><td>String</td></tr>
+<tr><td>Password</td><td>String</td></tr>
+<tr><td>Pilihan Menu</td><td>String</td></tr>
+<tr><td>Jarak Tempuh</td><td>Float</td></tr>
+<tr><td>Jenis Kendaraan</td><td>String</td></tr>
+<tr><td>Transportasi Umum</td><td>String</td></tr>
+<tr><td>Pesawat</td><td>Integer</td></tr>
+<tr><td>Listrik</td><td>Float</td></tr>
+<tr><td>LPG</td><td>Float</td></tr>
+<tr><td>Jumlah Penghuni</td><td>Integer</td></tr>
+<tr><td>Daging Sapi</td><td>Integer</td></tr>
+<tr><td>Ayam</td><td>Integer</td></tr>
+<tr><td>Susu</td><td>Integer</td></tr>
+<tr><td>Pakaian</td><td>Integer</td></tr>
+<tr><td>Elektronik</td><td>Integer</td></tr>
+<tr><td>Sampah Plastik</td><td>Float</td></tr>
+<tr><td>Total Emisi</td><td>Float</td></tr>
+<tr><td>Kategori Emisi</td><td>String</td></tr>
+
+</table>
+
+</div>
+
+<!-- 5 VALIDASI ALUR -->
+
+<div class="card">
+
+<h2 style="text-align: left;">✅ 5. Validasi Alur (Trace Table Testing)</h2>
+
+<table>
+
+<tr>
+<th>Langkah</th>
+<th>Kondisi</th>
+<th>Hasil</th>
+</tr>
+
+<tr>
+<td>Isi Data</td>
+<td>Lengkap</td>
+<td>Login Berhasil</td>
+</tr>
+
+<tr>
+<td>Isi Data</td>
+<td>Tidak Lengkap</td>
+<td>Kembali Isi Data</td>
+</tr>
+
+<tr>
+<td>Input Data Karbon</td>
+<td>Lengkap</td>
+<td>Perhitungan Diproses</td>
+</tr>
+
+<tr>
+<td>Hitung Emisi</td>
+<td>Total < 100</td>
+<td>Kategori Rendah</td>
+</tr>
+
+<tr>
+<td>Hitung Emisi</td>
+<td>Total 100 - 299</td>
+<td>Kategori Sedang</td>
+</tr>
+
+<tr>
+<td>Hitung Emisi</td>
+<td>Total ≥ 300</td>
+<td>Kategori Tinggi</td>
+</tr>
+
+<tr>
+<td>Tampilkan Hasil</td>
+<td>Selesai</td>
+<td>Program Berakhir</td>
+</tr>
+
+</table>
+
+<br>
+
+<div class="box">
+
+<h3>🧪 Hasil Pengujian</h3>
+
+Tidak terdapat infinite loop.<br>
+
+Perulangan hanya terjadi apabila data pengguna belum lengkap sehingga sistem meminta pengguna mengisi kembali data yang diperlukan.<br><br>
+
+Setelah data lengkap dan hasil emisi ditampilkan, program akan berhenti pada kondisi selesai.<br><br>
+
+<b>Kesimpulan:</b><br>
+Alur sistem sudah valid dan siap diterjemahkan ke dalam kode program.
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+`
+},
+
+ipas:{
+judul:"IPAS",
+isi:
+`<!-- ANGEL -->
+<div class="container">
+    <br>
+    <h2>1. Angel</h2>
+    <h2>🔌Tabel Penyelidikan Data Konsumsi Energi Listrik Harian</h2>
+
+<table>
+<tr>
+    <th>Perangkat Elektronik</th>
+    <th>Jumlah Unit</th>
+    <th>Daya (Watt)</th>
+    <th>Durasi (Jam)</th>
+    <th>Total Energi (Wh)</th>
+    <th>Total Energi (kWh)</th>
+</tr>
+
+<tr>
+    <td>Kulkas</td>
+    <td>1</td>
+    <td>450 W</td>
+    <td>24</td>
+    <td>10.800 Wh</td>
+    <td>10,80 kWh</td>
+</tr>
+
+<tr>
+    <td>Kipas Angin</td>
+    <td>2</td>
+    <td>50 W</td>
+    <td>7</td>
+    <td>700 Wh</td>
+    <td>0,70 kWh</td>
+</tr>
+
+<tr>
+    <td>TV</td>
+    <td>1</td>
+    <td>100 W</td>
+    <td>7</td>
+    <td>700 Wh</td>
+    <td>0,70 kWh</td>
+</tr>
+
+<tr>
+    <td>Setrika</td>
+    <td>1</td>
+    <td>300 W</td>
+    <td>1</td>
+    <td>300 Wh</td>
+    <td>0,30 kWh</td>
+</tr>
+
+<tr>
+    <td>Mesin Cuci</td>
+    <td>1</td>
+    <td>500 W</td>
+    <td>3</td>
+    <td>1.500 Wh</td>
+    <td>1,50 kWh</td>
+</tr>
+
+<tr>
+    <td>Lampu</td>
+    <td>9</td>
+    <td>15 W</td>
+    <td>12</td>
+    <td>1.620 Wh</td>
+    <td>1,62 kWh</td>
+</tr>
+
+<tr class="total">
+    <td colspan="4">TOTAL KONSUMSI LISTRIK HARIAN</td>
+    <td>15.620 Wh</td>
+    <td>15,62 kWh</td>
+</tr>
+
+<tr class="total">
+    <td colspan="5" class="emisi">
+        ESTIMASI EMISI KARBON LISTRIK (Faktor: 0,85 kg CO₂e/kWh)
+    </td>
+    <td class="emisi">13,28 kg CO₂e</td>
+</tr>
+</table>
+
+<div class="hasil">
+    <h3>📘 Rumus Perhitungan Konsumsi Listrik</h3>
+
+    <p><b>Total Energi (Wh)</b></p>
+    <p>Total Energi = Jumlah Unit × Daya (Watt) × Durasi (Jam)</p>
+
+    <p><b>Contoh Kulkas:</b></p>
+    <p>1 × 450 × 24 = 10.800 Wh</p>
+
+    <p><b>Konversi ke kWh</b></p>
+    <p>Total Energi (kWh) = Total Energi (Wh) ÷ 1000</p>
+
+    <p><b>Contoh:</b></p>
+    <p>10.800 ÷ 1000 = 10,80 kWh</p>
+
+    <p><b>Emisi Karbon Listrik</b></p>
+    <p>Emisi Karbon = Total kWh × Faktor Emisi</p>
+
+    <p>15,62 × 0,85 = <b>13,28 kg CO₂e</b></p>
+</div>
+
+<h2>⛽Tabel Konsumsi Bahan Bakar Minyak (BBM)</h2>
+
+<table>
+<tr>
+    <th>Kendaraan</th>
+    <th>Jenis Bensin</th>
+    <th>Volume (Liter)</th>
+    <th>Emisi Karbon (kg CO₂e)</th>
+</tr>
+
+<tr>
+    <td>Beat (1 Unit)</td>
+    <td>Pertamax</td>
+    <td>7 Liter</td>
+    <td>15,82 kg</td>
+</tr>
+
+<tr>
+    <td>Beat (1 Unit)</td>
+    <td>Pertamax</td>
+    <td>7 Liter</td>
+    <td>15,82 kg</td>
+</tr>
+
+<tr class="total">
+    <td colspan="2">TOTAL VOLUME BBM</td>
+    <td>14 Liter</td>
+    <td>31,64 kg CO₂e</td>
+</tr>
+</table>
+
+<div class="hasil">
+    <h3>📘 Rumus Perhitungan Emisi BBM</h3>
+
+    <p><b>Rumus:</b></p>
+    <p>Emisi Karbon = Volume BBM × Faktor Emisi</p>
+
+    <p>Faktor Emisi Pertamax = 2,26 kg CO₂e/Liter</p>
+
+    <p><b>Perhitungan 1 Motor Beat:</b></p>
+    <p>7 × 2,26 = 15,82 kg CO₂e</p>
+
+    <p><b>Total Emisi BBM:</b></p>
+    <p>14 × 2,26 = <b>31,64 kg CO₂e</b></p>
+</div>
+
+<div class="hasil">
+    <h3>
+        Total Jejak Karbon Harian Angel:
+        <span class="emisi">44,92 kg CO₂e</span>
+    </h3>
+
+    <p>
+        Kategori Emisi Bulanan Rumah Tangga (Estimasi 30 Hari):
+        <span class="badge">Tinggi</span>
+    </p>
+</div>
+
+<div class="hasil">
+    <h3>📘 Rumus Total Jejak Karbon Harian</h3>
+
+    <p>Total Jejak Karbon = Emisi Listrik + Emisi BBM</p>
+
+    <p>= 13,28 + 31,64</p>
+
+    <p>= <b>44,92 kg CO₂e</b></p>
+</div>
+
+</ol>
+</div>
+</br>
+
+<br>
+<!-- AINI -->
+<div class="container">
+    <h2>2. Aini</h2>
+
+    
+<h2>🔌Tabel Penyelidikan Data Konsumsi Energi Listrik Harian</h2>
+
+<table>
+<tr>
+    <th>Perangkat Elektronik</th>
+    <th>Jumlah Unit</th>
+    <th>Daya (Watt)</th>
+    <th>Durasi (Jam)</th>
+    <th>Total Energi (Wh)</th>
+    <th>Total Energi (kWh)</th>
+</tr>
+
+<tr>
+    <td>Kulkas</td>
+    <td>1</td>
+    <td>450 W</td>
+    <td>24</td>
+    <td>10.800 Wh</td>
+    <td>10,80 kWh</td>
+</tr>
+
+<tr>
+    <td>Kipas Angin</td>
+    <td>3</td>
+    <td>50 W</td>
+    <td>7</td>
+    <td>1.050 Wh</td>
+    <td>1,05 kWh</td>
+</tr>
+
+<tr>
+    <td>Tv</td>
+    <td>1</td>
+    <td>100 W</td>
+    <td>7</td>
+    <td>700 Wh</td>
+    <td>0,70 kWh</td>
+</tr>
+
+<tr>
+    <td>Setrika</td>
+    <td>1</td>
+    <td>300 W</td>
+    <td>1</td>
+    <td>300 Wh</td>
+    <td>0,30 kWh</td>
+</tr>
+
+<tr>
+    <td>Mesin Cuci</td>
+    <td>1</td>
+    <td>500 W</td>
+    <td>3</td>
+    <td>1.500 Wh</td>
+    <td>1,50 kWh</td>
+</tr>
+
+<tr>
+    <td>Lampu</td>
+    <td>10</td>
+    <td>15 W</td>
+    <td>12</td>
+    <td>1.800 Wh</td>
+    <td>1,80 kWh</td>
+</tr>
+
+<tr class="total">
+    <td colspan="4">TOTAL KONSUMSI LISTRIK HARIAN</td>
+    <td>16.150 Wh</td>
+    <td>16,15 kWh</td>
+</tr>
+
+<tr class="total">
+    <td colspan="5" class="emisi">
+        ESTIMASI EMISI KARBON LISTRIK (Faktor: 0,85 kg CO₂e/kWh)
+    </td>
+    <td class="emisi">13,73 kg CO₂e</td>
+</tr>
+</table>
+
+<div class="rumus">
+<h3>📘 Rumus Perhitungan Konsumsi Listrik</h3>
+
+<p>Total Energi (Wh) = Jumlah Unit × Daya × Durasi</p>
+
+<p>Kulkas = 1 × 450 × 24 = 10.800 Wh</p>
+<p>Kipas Angin = 3 × 50 × 7 = 1.050 Wh</p>
+<p>TV Smart = 1 × 100 × 7 = 700 Wh</p>
+<p>Setrika = 1 × 300 × 1 = 300 Wh</p>
+<p>Mesin Cuci = 1 × 500 × 3 = 1.500 Wh</p>
+<p>Lampu = 10 × 15 × 12 = 1.800 Wh</p>
+
+<p><b>Total Energi = 16.150 Wh</b></p>
+
+<p>Total Energi (kWh) = 16.150 ÷ 1000</p>
+
+<p><b>= 16,15 kWh</b></p>
+
+<p>Emisi Karbon Listrik = Total Energi (kWh) × Faktor Emisi</p>
+
+<p><b>16,15 × 0,85 = 13,73 kg CO₂e</b></p>
+</div>
+
+<h2>⛽Tabel Konsumsi Bahan Bakar Minyak (BBM)</h2>
+
+<table>
+<tr>
+    <th>Kendaraan</th>
+    <th>Jenis Bensin</th>
+    <th>Volume (Liter)</th>
+    <th>Emisi Karbon (kg CO₂e)</th>
+</tr>
+
+<tr>
+    <td>Beat (1 Unit)</td>
+    <td>Pertamax</td>
+    <td>7 Liter</td>
+    <td>15,82 kg</td>
+</tr>
+
+<tr class="total">
+    <td colspan="2">TOTAL VOLUME BBM</td>
+    <td>7 Liter</td>
+    <td>15,82 kg CO₂e</td>
+</tr>
+</table>
+
+<div class="rumus">
+<h3>📘 Rumus Perhitungan Emisi BBM</h3>
+
+<p>Emisi Karbon = Volume BBM × Faktor Emisi</p>
+
+<p>Faktor Emisi Pertamax = 2,26 kg CO₂e/Liter</p>
+
+<p>Beat = 7 × 2,26 = 15,82 kg CO₂e</p>
+
+<p><b>Total Emisi BBM = 15,82 kg CO₂e</b></p>
+</div>
+
+<div class="hasil">
+<h3>
+Total Jejak Karbon Harian Aini:
+<span class="emisi">29,55 kg CO₂e</span>
+</h3>
+
+<p>
+Kategori Emisi Bulanan Rumah Tangga (Estimasi 30 Hari):
+<span class="badge">Tinggi</span>
+</p>
+</div>
+
+<div class="rumus">
+<h3>📘 Rumus Total Jejak Karbon Harian</h3>
+
+<p>Total Jejak Karbon = Emisi Listrik + Emisi BBM</p>
+
+<p><b>13,73 + 15,82 = 29,55 kg CO₂e</b></p>
+
+<p>Estimasi Emisi Bulanan = 29,55 × 30</p>
+
+<p><b>= 886,50 kg CO₂e/bulan</b></p>
+</div>
+
+</ol>
+</div>
+</br>
+
+<br>
+<!-- PRATIWI -->
+<div class="container">
+    <h2>3. Pratiwi</h2>
+
+    <h2>🔌Tabel Penyelidikan Data Konsumsi Energi Listrik Harian</h2>
+
+<table>
+<tr>
+    <th>Perangkat Elektronik</th>
+    <th>Jumlah Unit</th>
+    <th>Daya (Watt)</th>
+    <th>Durasi (Jam)</th>
+    <th>Total Energi (Wh)</th>
+    <th>Total Energi (kWh)</th>
+</tr>
+
+<tr>
+    <td>Kipas Angin</td>
+    <td>1</td>
+    <td>50 W</td>
+    <td>7</td>
+    <td>350 Wh</td>
+    <td>0,35 kWh</td>
+</tr>
+
+<tr>
+    <td>TV</td>
+    <td>1</td>
+    <td>100 W</td>
+    <td>7</td>
+    <td>700 Wh</td>
+    <td>0,70 kWh</td>
+</tr>
+
+<tr>
+    <td>Setrika</td>
+    <td>1</td>
+    <td>300 W</td>
+    <td>1</td>
+    <td>300 Wh</td>
+    <td>0,30 kWh</td>
+</tr>
+
+<tr>
+    <td>Mesin Cuci</td>
+    <td>1</td>
+    <td>500 W</td>
+    <td>3</td>
+    <td>1.500 Wh</td>
+    <td>1,50 kWh</td>
+</tr>
+
+<tr>
+    <td>Lampu</td>
+    <td>6</td>
+    <td>15 W</td>
+    <td>12</td>
+    <td>1.080 Wh</td>
+    <td>1,08 kWh</td>
+</tr>
+
+<tr class="total">
+    <td colspan="4">TOTAL KONSUMSI LISTRIK HARIAN</td>
+    <td>3.930 Wh</td>
+    <td>3,93 kWh</td>
+</tr>
+
+<tr class="total">
+    <td colspan="5" class="emisi">
+        ESTIMASI EMISI KARBON LISTRIK (Faktor: 0,85 kg CO₂e/kWh)
+    </td>
+    <td class="emisi">3,34 kg CO₂e</td>
+</tr>
+</table>
+
+<div class="rumus">
+    <h4>📘 Rumus Perhitungan Konsumsi Listrik</h4>
+    <p>Total Energi (Wh) = Jumlah Unit × Daya (Watt) × Durasi (Jam)</p>
+    <p>Total Energi (kWh) = Total Energi (Wh) ÷ 1000</p>
+    <p>Emisi Karbon Listrik = Total Energi (kWh) × Faktor Emisi</p>
+    <p><b>3,93 × 0,85 = 3,34 kg CO₂e</b></p>
+</div>
+
+<h2>⛽Tabel Konsumsi Bahan Bakar Minyak (BBM)</h2>
+
+<table>
+<tr>
+    <th>Kendaraan</th>
+    <th>Jenis Bensin</th>
+    <th>Volume (Liter)</th>
+    <th>Emisi Karbon (kg CO₂e)</th>
+</tr>
+
+<tr>
+    <td>Beat (1 Unit)</td>
+    <td>Pertamax</td>
+    <td>7 Liter</td>
+    <td>15,82 kg</td>
+</tr>
+
+<tr class="total">
+    <td colspan="2">TOTAL VOLUME BBM</td>
+    <td>7 Liter</td>
+    <td>15,82 kg CO₂e</td>
+</tr>
+</table>
+
+<div class="rumus">
+    <h4>📘 Rumus Perhitungan Emisi BBM</h4>
+    <p>Emisi Karbon BBM = Volume BBM × Faktor Emisi Bahan Bakar</p>
+    <p>Faktor Emisi Pertamax = 2,26 kg CO₂e/Liter</p>
+    <p><b>7 × 2,26 = 15,82 kg CO₂e</b></p>
+</div>
+
+<div class="hasil">
+    <h3>
+        Total Jejak Karbon Harian Pratiwi:
+        <span class="emisi">19,16 kg CO₂e</span>
+    </h3>
+
+    <p>
+        Kategori Emisi Bulanan Rumah Tangga (Estimasi 30 Hari):
+        <span class="badge">Sedang</span>
+    </p>
+</div>
+
+<div class="rumus">
+    <h4>📘 Rumus Total Jejak Karbon Harian</h4>
+    <p>Total Jejak Karbon = Emisi Listrik + Emisi BBM</p>
+    <p><b>3,34 + 15,82 = 19,16 kg CO₂e</b></p>
+</div>
+
+</ol>
+</div>
+</br>
+
+<br>
+<!-- SABRINA -->
+<div class="container">
+    <h2>4. Sabrina</h2>
+
+    <h2>🔌Tabel Penyelidikan Data Konsumsi Energi Listrik Harian</h2>
+
+<table>
+<tr>
+    <th>Perangkat Elektronik</th>
+    <th>Jumlah Unit</th>
+    <th>Daya (Watt)</th>
+    <th>Durasi (Jam)</th>
+    <th>Total Energi (Wh)</th>
+    <th>Total Energi (kWh)</th>
+</tr>
+
+<tr>
+    <td>Kulkas</td>
+    <td>1</td>
+    <td>450 W</td>
+    <td>24</td>
+    <td>10.800 Wh</td>
+    <td>10,80 kWh</td>
+</tr>
+
+<tr>
+    <td>Kipas Angin</td>
+    <td>1</td>
+    <td>50 W</td>
+    <td>7</td>
+    <td>350 Wh</td>
+    <td>0,35 kWh</td>
+</tr>
+
+<tr>
+    <td>TV</td>
+    <td>2</td>
+    <td>100 W</td>
+    <td>7</td>
+    <td>1.400 Wh</td>
+    <td>1,40 kWh</td>
+</tr>
+
+<tr>
+    <td>Setrika</td>
+    <td>1</td>
+    <td>300 W</td>
+    <td>1</td>
+    <td>300 Wh</td>
+    <td>0,30 kWh</td>
+</tr>
+
+<tr>
+    <td>Lampu</td>
+    <td>7</td>
+    <td>15 W</td>
+    <td>12</td>
+    <td>1.260 Wh</td>
+    <td>1,26 kWh</td>
+</tr>
+
+<tr class="total">
+    <td colspan="4">TOTAL KONSUMSI LISTRIK HARIAN</td>
+    <td>14.110 Wh</td>
+    <td>14,11 kWh</td>
+</tr>
+
+<tr class="total">
+    <td colspan="5">ESTIMASI EMISI KARBON LISTRIK (0,85 kg CO₂e/kWh)</td>
+    <td class="emisi">11,99 kg CO₂e</td>
+</tr>
+</table>
+
+<div class="rumus">
+<h4>📘 Rumus Perhitungan Konsumsi Listrik</h4>
+
+<p>Total Energi (Wh) = Jumlah Unit × Daya × Durasi</p>
+
+<p>Kulkas = 1 × 450 × 24 = 10.800 Wh</p>
+<p>Kipas Angin = 1 × 50 × 7 = 350 Wh</p>
+<p>TV Smart = 2 × 100 × 7 = 1.400 Wh</p>
+<p>Setrika = 1 × 300 × 1 = 300 Wh</p>
+<p>Lampu = 7 × 15 × 12 = 1.260 Wh</p>
+
+<p><b>Total Energi = 10.800 + 350 + 1.400 + 300 + 1.260 = 14.110 Wh</b></p>
+
+<p>Total Energi (kWh) = 14.110 ÷ 1000</p>
+
+<p><b>= 14,11 kWh</b></p>
+
+<p>Emisi Karbon Listrik = Total Energi (kWh) × Faktor Emisi</p>
+
+<p><b>14,11 × 0,85 = 11,99 kg CO₂e</b></p>
+</div>
+
+<h2>⛽Tabel Konsumsi Bahan Bakar Minyak (BBM)</h2>
+
+<table>
+<tr>
+    <th>Kendaraan</th>
+    <th>Jenis Bensin</th>
+    <th>Volume (Liter)</th>
+    <th>Emisi Karbon (kg CO₂e)</th>
+</tr>
+
+<tr>
+    <td>Vario (1 Unit)</td>
+    <td>Pertamax</td>
+    <td>7 Liter</td>
+    <td>15,82 kg</td>
+</tr>
+
+<tr>
+    <td>Beat (1 Unit)</td>
+    <td>Pertamax</td>
+    <td>7 Liter</td>
+    <td>15,82 kg</td>
+</tr>
+
+<tr class="total">
+    <td colspan="2">TOTAL VOLUME BBM</td>
+    <td>14 Liter</td>
+    <td>31,64 kg CO₂e</td>
+</tr>
+</table>
+
+<div class="rumus">
+<h4>📘 Rumus Perhitungan Emisi BBM</h4>
+
+<p>Emisi Karbon = Volume BBM × Faktor Emisi</p>
+
+<p>Faktor Emisi Pertamax = 2,26 kg CO₂e/Liter</p>
+
+<p>Vario = 7 × 2,26 = 15,82 kg CO₂e</p>
+
+<p>Beat = 7 × 2,26 = 15,82 kg CO₂e</p>
+
+<p><b>Total Emisi BBM = 15,82 + 15,82 = 31,64 kg CO₂e</b></p>
+</div>
+
+<div class="hasil">
+<h3>
+Total Jejak Karbon Harian Sabrina:
+<span class="emisi">43,63 kg CO₂e</span>
+</h3>
+
+<p>
+Kategori Emisi Bulanan Rumah Tangga (Estimasi 30 Hari):
+<span class="badge">Tinggi</span>
+</p>
+</div>
+
+<div class="rumus">
+<h4>📘 Rumus Total Jejak Karbon Harian</h4>
+
+<p>Total Jejak Karbon = Emisi Listrik + Emisi BBM</p>
+
+<p><b>11,99 + 31,64 = 43,63 kg CO₂e</b></p>
+
+<p>Estimasi Emisi Bulanan = 43,63 × 30</p>
+
+<p><b>= 1.308,9 kg CO₂e/bulan</b></p>
+</div>
+
+</ol>
+</div>
+</br>
+
+</br>
+<!-- SYAFA -->
+<div class="container">
+    <h2>5. Syafa</h2>
+
+    
+<h2>🔌Penyelidikan Data Konsumsi Energi Rumah Tangga</h2>
+
+<table>
+<tr>
+    <th>Perangkat Elektronik</th>
+    <th>Jumlah Unit</th>
+    <th>Daya (Watt)</th>
+    <th>Durasi (Jam)</th>
+    <th>Total Energi (Wh)</th>
+    <th>Total Energi (kWh)</th>
+</tr>
+
+<tr>
+    <td>Kulkas</td>
+    <td>1</td>
+    <td>450 W</td>
+    <td>24</td>
+    <td>10.800 Wh</td>
+    <td>10,80 kWh</td>
+</tr>
+
+<tr>
+    <td>Kipas Angin</td>
+    <td>2</td>
+    <td>50 W</td>
+    <td>7</td>
+    <td>700 Wh</td>
+    <td>0,70 kWh</td>
+</tr>
+
+<tr>
+    <td>TV</td>
+    <td>1</td>
+    <td>100 W</td>
+    <td>7</td>
+    <td>700 Wh</td>
+    <td>0,70 kWh</td>
+</tr>
+
+<tr>
+    <td>Setrika</td>
+    <td>1</td>
+    <td>300 W</td>
+    <td>1</td>
+    <td>300 Wh</td>
+    <td>0,30 kWh</td>
+</tr>
+
+<tr>
+    <td>Mesin Cuci</td>
+    <td>1</td>
+    <td>500 W</td>
+    <td>3</td>
+    <td>1.500 Wh</td>
+    <td>1,50 kWh</td>
+</tr>
+
+<tr>
+    <td>Lampu</td>
+    <td>11</td>
+    <td>15 W</td>
+    <td>12</td>
+    <td>1.980 Wh</td>
+    <td>1,98 kWh</td>
+</tr>
+
+<tr class="total">
+    <td colspan="4">TOTAL KONSUMSI LISTRIK HARIAN</td>
+    <td>15.980 Wh</td>
+    <td>15,98 kWh</td>
+</tr>
+
+<tr class="total">
+    <td colspan="5">ESTIMASI EMISI KARBON LISTRIK (0,85 kg CO₂e/kWh)</td>
+    <td class="emisi">13,58 kg CO₂e</td>
+</tr>
+</table>
+
+<div class="rumus">
+<h3>📘 Rumus Perhitungan Konsumsi Listrik</h3>
+
+<p>Total Energi (Wh) = Jumlah Unit × Daya × Durasi</p>
+
+<p>Kulkas = 1 × 450 × 24 = 10.800 Wh</p>
+<p>Kipas Angin = 2 × 50 × 7 = 700 Wh</p>
+<p>TV Smart = 1 × 100 × 7 = 700 Wh</p>
+<p>Setrika = 1 × 300 × 1 = 300 Wh</p>
+<p>Mesin Cuci = 1 × 500 × 3 = 1.500 Wh</p>
+<p>Lampu = 11 × 15 × 12 = 1.980 Wh</p>
+
+<p><b>Total Energi = 15.980 Wh</b></p>
+
+<p>Total Energi (kWh) = 15.980 ÷ 1000</p>
+
+<p><b>= 15,98 kWh</b></p>
+
+<p>Emisi Karbon Listrik = Total Energi (kWh) × Faktor Emisi</p>
+
+<p><b>15,98 × 0,85 = 13,58 kg CO₂e</b></p>
+</div>
+
+<h2>⛽Tabel Konsumsi Bahan Bakar Minyak (BBM)</h2>
+
+<table>
+<tr>
+    <th>Kendaraan</th>
+    <th>Jenis Bensin</th>
+    <th>Volume (Liter)</th>
+    <th>Emisi Karbon (kg CO₂e)</th>
+</tr>
+
+<tr>
+    <td>Beat (1 Unit)</td>
+    <td>Pertamax</td>
+    <td>7 Liter</td>
+    <td>15,82 kg</td>
+</tr>
+
+<tr>
+    <td>Scoopy (1 Unit)</td>
+    <td>Pertamax</td>
+    <td>7 Liter</td>
+    <td>15,82 kg</td>
+</tr>
+
+<tr class="total">
+    <td colspan="2">TOTAL VOLUME BBM</td>
+    <td>14 Liter</td>
+    <td>31,64 kg CO₂e</td>
+</tr>
+</table>
+
+<div class="rumus">
+<h3>📘 Rumus Perhitungan Emisi BBM</h3>
+
+<p>Emisi Karbon = Volume BBM × Faktor Emisi</p>
+
+<p>Faktor Emisi Pertamax = 2,26 kg CO₂e/Liter</p>
+
+<p>Beat = 7 × 2,26 = 15,82 kg CO₂e</p>
+<p>Scoopy = 7 × 2,26 = 15,82 kg CO₂e</p>
+
+<p><b>Total Emisi BBM = 15,82 + 15,82 = 31,64 kg CO₂e</b></p>
+</div>
+
+<div class="hasil">
+<h3>
+Total Jejak Karbon Harian Syafa:
+<span class="emisi">45,22 kg CO₂e</span>
+</h3>
+
+<p>
+Kategori Emisi Bulanan Rumah Tangga (Estimasi 30 Hari):
+<span class="badge">Tinggi</span>
+</p>
+</div>
+
+<div class="rumus">
+<h3>📘 Rumus Total Jejak Karbon Harian</h3>
+
+<p>Total Jejak Karbon = Emisi Listrik + Emisi BBM</p>
+
+<p><b>13,58 + 31,64 = 45,22 kg CO₂e</b></p>
+
+<p>Estimasi Emisi Bulanan = 45,22 × 30</p>
+
+<p><b>= 1.356,6 kg CO₂e/bulan</b></p>
+</div>
+
+</ol>
+</div>
+</br>
+
+<br>
+<!-- TYAS -->
+<div class="container">
+    <h2>6. Tyas</h2>
+
+    
+<h2>🔌Tabel Penyelidikan Data Konsumsi Energi Listrik Harian</h2>
+
+<table>
+<tr>
+    <th>Perangkat Elektronik</th>
+    <th>Jumlah Unit</th>
+    <th>Daya (Watt)</th>
+    <th>Durasi (Jam)</th>
+    <th>Total Energi (Wh)</th>
+    <th>Total Energi (kWh)</th>
+</tr>
+
+<tr>
+    <td>Kulkas</td>
+    <td>1</td>
+    <td>450 W</td>
+    <td>24</td>
+    <td>10.800 Wh</td>
+    <td>10,80 kWh</td>
+</tr>
+
+<tr>
+    <td>Kipas Angin</td>
+    <td>1</td>
+    <td>50 W</td>
+    <td>7</td>
+    <td>350 Wh</td>
+    <td>0,35 kWh</td>
+</tr>
+
+<tr>
+    <td>TV</td>
+    <td>1</td>
+    <td>100 W</td>
+    <td>7</td>
+    <td>700 Wh</td>
+    <td>0,70 kWh</td>
+</tr>
+
+<tr>
+    <td>Setrika</td>
+    <td>1</td>
+    <td>300 W</td>
+    <td>1</td>
+    <td>300 Wh</td>
+    <td>0,30 kWh</td>
+</tr>
+
+<tr>
+    <td>Lampu</td>
+    <td>13</td>
+    <td>15 W</td>
+    <td>12</td>
+    <td>2.340 Wh</td>
+    <td>2,34 kWh</td>
+</tr>
+
+<tr class="total">
+    <td colspan="4">TOTAL KONSUMSI LISTRIK HARIAN</td>
+    <td>14.490 Wh</td>
+    <td>14,49 kWh</td>
+</tr>
+
+<tr class="total">
+    <td colspan="5" class="emisi">
+        ESTIMASI EMISI KARBON LISTRIK (Faktor: 0,85 kg CO₂e/kWh)
+    </td>
+    <td class="emisi">12,32 kg CO₂e</td>
+</tr>
+</table>
+
+<div class="rumus">
+    <h4>📘 Rumus Perhitungan Konsumsi Listrik</h4>
+
+    <p>Total Energi (Wh) = Jumlah Unit × Daya (Watt) × Durasi (Jam)</p>
+
+    <p>Contoh Kulkas:</p>
+
+    <p>1 × 450 × 24 = 10.800 Wh</p>
+
+    <p>Total Energi (kWh) = Total Energi (Wh) ÷ 1000</p>
+
+    <p>14.490 ÷ 1000 = 14,49 kWh</p>
+
+    <p>Emisi Karbon Listrik = Total Energi (kWh) × Faktor Emisi</p>
+
+    <p><b>14,49 × 0,85 = 12,32 kg CO₂e</b></p>
+</div>
+
+<h2>⛽Tabel Konsumsi Bahan Bakar Minyak (BBM)</h2>
+
+<table>
+<tr>
+    <th>Kendaraan</th>
+    <th>Jenis Bensin</th>
+    <th>Volume (Liter)</th>
+    <th>Emisi Karbon (kg CO₂e)</th>
+</tr>
+
+<tr>
+    <td>Beat (1 Unit)</td>
+    <td>Pertamax</td>
+    <td>7 Liter</td>
+    <td>15,82 kg</td>
+</tr>
+
+<tr>
+    <td>Beat (1 Unit)</td>
+    <td>Pertamax</td>
+    <td>7 Liter</td>
+    <td>15,82 kg</td>
+</tr>
+
+<tr>
+    <td>Filano (1 Unit)</td>
+    <td>Pertamax</td>
+    <td>7 Liter</td>
+    <td>15,82 kg</td>
+</tr>
+
+<tr class="total">
+    <td colspan="2">TOTAL VOLUME BBM</td>
+    <td>21 Liter</td>
+    <td>47,46 kg CO₂e</td>
+</tr>
+</table>
+
+<div class="rumus">
+    <h4>📘 Rumus Perhitungan Emisi BBM</h4>
+
+    <p>Emisi Karbon BBM = Volume BBM × Faktor Emisi Pertamax</p>
+
+    <p>Faktor Emisi Pertamax = 2,26 kg CO₂e/Liter</p>
+
+    <p>Beat 1 = 7 × 2,26 = 15,82 kg CO₂e</p>
+
+    <p>Beat 2 = 7 × 2,26 = 15,82 kg CO₂e</p>
+
+    <p>Filano = 7 × 2,26 = 15,82 kg CO₂e</p>
+
+    <p><b>Total Emisi BBM = 15,82 + 15,82 + 15,82 = 47,46 kg CO₂e</b></p>
+</div>
+
+<div class="hasil">
+    <h3>
+        Total Jejak Karbon Harian Tyas:
+        <span class="emisi">59,78 kg CO₂e</span>
+    </h3>
+
+    <p>
+        Kategori Emisi Bulanan Rumah Tangga (Estimasi 30 Hari):
+        <span class="badge">Tinggi</span>
+    </p>
+</div>
+
+<div class="rumus">
+    <h4>📘 Rumus Total Jejak Karbon Harian</h4>
+
+    <p>Total Jejak Karbon = Emisi Listrik + Emisi BBM</p>
+
+    <p><b>12,32 + 47,46 = 59,78 kg CO₂e</b></p>
+
+    <p>Estimasi Emisi Bulanan = 59,78 × 30</p>
+
+    <p><b>= 1.793,4 kg CO₂e/bulan</b></p>
+</div>
+
+<h2>🔋Analisis Konversi Energi</h2>
+
+<p>
+Energi listrik yang digunakan perangkat rumah tangga berasal dari pembangkit listrik.
+Sebagian besar pembangkit listrik masih menggunakan bahan bakar fosil seperti batu bara,
+gas alam, dan solar.
+</p>
+
+<p>
+Ketika bahan bakar dibakar, energi kimia diubah menjadi energi panas, energi mekanik,
+dan akhirnya menjadi energi listrik. Dalam proses tersebut dilepaskan gas karbon dioksida (CO₂)
+yang berkontribusi terhadap pemanasan global.
+</p>
+
+<h2>🔥Penjelasan Rasio Pembakaran</h2>
+
+<p>
+Rasio pembakaran adalah proses reaksi antara bahan bakar dan oksigen di udara yang menghasilkan energi.
+Semakin banyak bahan bakar yang dibakar, semakin besar energi yang dihasilkan dan semakin besar pula emisi CO₂ yang dilepaskan ke atmosfer.
+</p>
+
+<p><b>Reaksi Sederhana:</b></p>
+
+<p>
+Bahan Bakar + Oksigen → Energi + CO₂ + Uap Air
+</p>
+
+<h2>🔎 Korelasi Ekologis</h2>
+
+<p>
+Meningkatnya konsentrasi CO₂ di atmosfer memperkuat efek rumah kaca sehingga suhu bumi meningkat.
+Dampak yang dapat terjadi antara lain:
+</p>
+
+<ul>
+<li>Pemanasan Global</li>
+<li>Pencairan Es Kutub</li>
+<li>Kenaikan Permukaan Laut</li>
+<li>Perubahan Iklim Ekstrem</li>
+<li>Kerusakan Ekosistem</li>
+</ul>
+
+<h2>📈Grafik Perkembangan Kadar CO₂ Atmosfer Bumi (2015–2025)</h2>
+
+<center>
+    <img src="https://chatgpt.com/backend-api/estuary/public_content/enc/eyJpZCI6Im1fNmEyNjFhMjg1YjM4ODE5MWExODYyYzliMTY2ZTA4Zjc6ZmlsZV8wMDAwMDAwMDcxZTA3MjA5OWEwNGRkYTAxOTBkMGYxMCIsInRzIjoiMjA2MTIiLCJwIjoicHlpIiwiY2lkIjoiMSIsInNpZyI6IjVkZjcyZWQxNmVlYjlhZTAzNzAxNTY2YjViNjY0Yzg5MTQzNDdlZmZjYWEyZjAyNWQyYjcwMjhiOTA1MDMzZjUiLCJ2IjoiMCIsImdpem1vX2lkIjpudWxsLCJjcyI6bnVsbCwiY2RuIjpudWxsLCJmbiI6bnVsbCwiY2QiOm51bGwsImNwIjpudWxsLCJtYSI6bnVsbH0="
+     alt="Gambar"
+     width="600">
+</center>
+
+<div class="keterangan">
+<b>Keterangan Grafik:</b><br><br>
+<p style="text-align:justify;text-indent:30px;">
+Grafik menunjukkan perkembangan emisi karbon dioksida (CO₂) global selama periode 2016–2025 yang diukur dalam miliar ton per tahun. 
+Secara umum, emisi CO₂ dunia mengalami tren peningkatan dari 35,8 miliar ton pada tahun 2016 menjadi 37,8 miliar ton pada tahun 2025.
+Pada periode 2016–2018, emisi meningkat secara bertahap dari 35,8 menjadi 36,8 miliar ton. Tahun 2019 mengalami sedikit penurunan menjadi 36,7 miliar ton. Penurunan paling signifikan terjadi pada tahun 2020, yaitu menjadi 34,8 miliar ton, yang kemungkinan dipengaruhi oleh berkurangnya aktivitas industri dan transportasi global selama pandemi COVID-19.
+Setelah tahun 2020, emisi CO₂ kembali meningkat.
+ Pada tahun 2021 emisi mencapai 36,3 miliar ton dan terus naik menjadi 36,8 miliar ton pada tahun 2022. Kenaikan berlanjut pada tahun 2023 sebesar 37,1 miliar ton, tahun 2024 sebesar 37,4 miliar ton, dan mencapai titik tertinggi pada tahun 2025 yaitu 37,8 miliar ton.
+</p></div>
+
+<h2>📈Grafik Perubahan Suhu Bumi dalam 10 Tahun Terakhir</h2>
+
+<center>
+    <img src="https://chatgpt.com/backend-api/estuary/public_content/enc/eyJpZCI6Im1fNmEyNjE2ZmE5MDMwODE5MWE4ZjI3NjE1MmZlOWNhYjg6ZmlsZV8wMDAwMDAwMDFiN2M3MjA4OTJiOWRiMmQzNjA2Nzg4NyIsInRzIjoiMjA2MTIiLCJwIjoicHlpIiwiY2lkIjoiMSIsInNpZyI6ImFlZWJjZGNhNWQ0ZDE3NzliYjNhNzQyZjliMzYwZWM5ZmFmZTRkMGZmZjI1ZDI1ZmI1MzIzMzNjZDRjMDNlZTAiLCJ2IjoiMCIsImdpem1vX2lkIjpudWxsLCJjcyI6bnVsbCwiY2RuIjpudWxsLCJmbiI6bnVsbCwiY2QiOm51bGwsImNwIjpudWxsLCJtYSI6bnVsbH0="
+    alt="Gambar"
+    width="600"
+</center>
+
+<div class="keterangan">
+<b>Keterangan Grafik:</b><br><br>
+<p style="text-align:justify;text-indent:30px;">
+Keterangan Grafik Perubahan Suhu Bumi dalam 10 Tahun Terakhir (2015–2024)
+Grafik menunjukkan tren kenaikan suhu rata-rata global dibandingkan dengan rata-rata suhu pada masa pra-industri (1850–1900). Data memperlihatkan bahwa suhu bumi terus meningkat setiap tahun selama periode 2015–2024.
+Pada tahun 2015, anomali suhu global tercatat sebesar 0,87°C, kemudian meningkat secara bertahap menjadi 0,91°C pada 2016, 0,93°C pada 2017, 0,98°C pada 2018, dan 1,02°C pada 2019. Kenaikan suhu berlanjut pada tahun 2020 sebesar 1,08°C, tahun 2021 sebesar 1,11°C, tahun 2022 sebesar 1,17°C, dan tahun 2023 mencapai 1,23°C.
+Tahun 2024 menjadi tahun terpanas dalam catatan modern dengan anomali suhu mencapai 1,29°C di atas tingkat pra-industri. Secara keseluruhan, terjadi peningkatan suhu sebesar 0,42°C selama 10 tahun terakhir (2015–2024).
+Grafik ini menunjukkan bahwa pemanasan global terus berlangsung dan semakin mengkhawatirkan. Kenaikan suhu menyebabkan meningkatnya risiko berbagai dampak lingkungan, seperti gelombang panas ekstrem, kekeringan, banjir, mencairnya es di kutub, kenaikan permukaan laut, serta ancaman terhadap keanekaragaman hayati. Oleh karena itu, diperlukan upaya bersama untuk mengurangi emisi gas rumah kaca dan menjaga kelestarian lingkungan guna mengurangi dampak perubahan iklim di masa depan.
+</p></div>
+
+<h2 style="text-align:left;">🍃 Refleksi Solutif (Carbon Offset)</h2>
+
+<ol style="text-align:left;">
+    <li>Menanam pohon untuk menyerap karbon dioksida dari atmosfer.</li>
+    <li>Mengurangi penggunaan kendaraan pribadi dan beralih ke transportasi umum.</li>
+    <li>Menghemat penggunaan listrik dengan mematikan perangkat yang tidak digunakan.</li>
+    </br>
+</ol>
+</div>
+`
+},
+
+dpk:{
+judul:"DPK PPLG - Kalkulator Jejak Karbon",
+isi:`
+
+<div id="carbonCalculator">
+
+<header>
+            <h1>Kalkulator Jejak Karbon</h1>
+            <h2>SMK Negeri 4 Kendal</h2>
+            <h2>Penilaian Sumatif Akhir Tahun berbasis Projek</h2>
+            <p>Hitung dampak aktivitas harianmu terhadap lingkungan</p>
+        </header>
+
+        <div class="calculator-card">
+            <!-- Step Navigation -->
+            <div class="step-indicators">
+                <button class="step-btn active" data-step="1">1. Transportasi</button>
+                <button class="step-btn" data-step="2">2. Energi Rumah</button>
+                <button class="step-btn" data-step="3">3. Makanan</button>
+                <button class="step-btn" data-step="4">4. Belanja</button>
+            </div>
+
+            <!-- Step 1: Transportasi -->
+            <div class="step-content active" id="step1">
+                <h2> 🚘 Transportasi</h2>
+                <div class="input-group">
+                    <label>Jarak tempuh kendaraan pribadi: <span id="jarakTempuhValue">0</span>
+                        /hari</label>
+                    <input type="range" id="jarakTempuh" min="0" max="100" value="0" step="1">
+                </div>
+                <div class="input-group">
+                    <label>Jenis kendaraan: </label>
+                    <select id="jenisKendaraan">
+                        <option value="mobil">Mobil bensin</option>
+                        <option value="motor">Motor</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Frekuensi transportasi umum: <span id="frekuensiUmumValue">0</span>
+                        /minggu</label>
+                    <input type="range" id="frekuensiUmum" min="0" max="7" value="0" step="1">
+                </div>
+                <div class="input-group">
+                    <label>Frekuensi penerbangan: <span id="frekuensiPesawatValue">0</span>
+                        kali/tahun</label>
+                    <input type="number" id="frekuensiPesawat" min="0" max="100" value="0" step="1">
+                </div>
+                <div class="input-group">
+                    <label>Rata-rata jarak penerbangan:</label>
+                    <select id="jarakPenerbangan">
+                        <option value="pendek">&lt; 500 km</option>
+                        <option value="sedang">500 - 2000 km</option>
+                        <option value="panjang">&gt; 2000 km</option>
+                    </select>
+                </div>
+                <button class="next-btn" data-next="2">Selanjutnya</button>
+            </div>
+
+            <!-- Step 2: Energi Rumah -->
+            <div class="step-content" id="step2">
+                <h2> ⚡ Energi Rumah Tangga</h2>
+                <div class="input-group">
+                    <label>Pemakaian listrik bulanan: <span id="listrikValue">0</span> </label>
+                    <input type="range" id="listrik" min="0" max="1000" value="0" step="10">
+                </div>
+                <div class="input-group">
+                    <label>Penggunaan LPG: <span id="lpgValue">0</span> /bulan (3kg/tabung)</label>
+                    <input type="range" id="lpg" min="0" max="10" value="0" step="0.5">
+                </div>
+                <div class="input-group">
+                    <label>Jumlah penghuni rumah: <span id="penghuniValue">1</span> </label>
+                    <input type="range" id="penghuni" min="1" max="10" value="1" step="1">
+                </div>
+                <div class="button-group">
+                    <button class="prev-btn" data-prev="1">Kembali</button>
+                    <button class="next-btn" data-next="3">Selanjutnya</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Makanan -->
+            <div class="step-content" id="step3">
+                <h2> 🥩 Pola Makan</h2>
+                <div class="input-group">
+                    <label>Konsumsi daging sapi: <span id="dagingSapiValue">0</span> /minggu
+                        (1 porsi setara 200g)</label>
+                    <input type="range" id="dagingSapi" min="0" max="14" value="0" step="1">
+                </div>
+                <div class="input-group">
+                    <label>Konsumsi ayam/ikan: <span id="ayamValue">0</span> /minggu
+                        (1 porsi setara 200g)</label>
+                    <input type="range" id="ayam" min="0" max="14" value="0" step="1">
+                </div>
+                <div class="input-group">
+                    <label>Konsumsi produk susu: <span id="susuValue">0</span> /hari
+                        (1 porsi setara 250ml)</label>
+                    <input type="range" id="susu" min="0" max="5" value="0" step="0.5">
+                </div>
+                <div class="input-group">
+                    <label>Pola makan: </label>
+                    <select id="polaMakan">
+                        <option value="omnivora">Omnivora (semua jenis)</option>
+                        <option value="flexitarian">Flexitarian (jarang daging)</option>
+                        <option value="vegetarian">Vegetarian (tanpa daging)</option>
+                        <option value="vegan">Vegan (tanpa produk hewani)</option>
+                    </select>
+                    <small class="info-text">*Pola makan hanya untuk rekomendasi,
+                        perhitungan tetap berdasarkan gramasi</small>
+                </div>
+                <div class="button-group">
+                    <button class="prev-btn" data-prev="2">Kembali</button>
+                    <button class="next-btn" data-next="4">Selanjutnya</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Belanja -->
+            <div class="step-content" id="step4">
+                <h2> 🛒 Belanja & Sampah</h2>
+                <div class="input-group">
+                    <label>Pakaian baru: <span id="pakaianValue">0</span> /tahun</label>
+                    <input type="range" id="pakaian" min="0" max="50" value="0" step="1">
+                </div>
+                <div class="input-group">
+                    <label>Elektronik baru: <span id="elektronikValue">0</span> /tahun</label>
+                    <input type="range" id="elektronik" min="0" max="5" value="0" step="1">
+                </div>
+                <div class="input-group">
+                    <label>Produksi sampah plastik: <span id="sampahValue">0</span> /minggu</label>
+                    <input type="range" id="sampah" min="0" max="10" value="0" step="0.5">
+                </div>
+                <div class="button-group">
+
+                    <button class="calculate-btn">Hitung Jejak Karbon</button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results" id="results" style="display: none;">
+                <h2>Hasil Jejak Karbon Tahunan</h2>
+                <div class="result-categories">
+                    <div class="result-card">
+                        <h3>Transportasi</h3>
+                        <p id="co2Transport">0 kg CO2/tahun</p>
+                    </div>
+                    <div class="result-card">
+                        <h3>Energi Rumah</h3>
+                        <p id="co2Energi">0 kg CO2/tahun</p>
+                    </div>
+                    <div class="result-card">
+                        <h3>Makanan</h3>
+                        <p id="co2Makanan">0 kg CO2/tahun</p>
+                    </div>
+                    <div class="result-card">
+                        <h3>Belanja & Sampah</h3>
+                        <p id="co2Belanja">0 kg CO2/tahun</p>
+                    </div>
+                </div>
+                <div class="total-result">
+                    <h2>Total Jejak Karbon: <span id="totalCO2">0</span> kg CO2/tahun</h2>
+                    <div id="levelIndicator" class="level"></div>
+                    <div id="comparison" class="comparison"></div>
+                </div>
+                <button class="reset-btn">Hitung Ulang</button>
+            </div>
+        </div>
+
+</div>
+
+`
+},
+
+bjawa:{
+judul:"Bahasa Jawa",
+isi:`
+
+<h3 style="text-align:center;">Njaga Alam, Ngurangi Emisi</h3>
+
+<div style="text-align:center;">
+    <img
+        src="https://chatgpt.com/backend-api/estuary/public_content/enc/eyJpZCI6Im1fNmEyNTYzNGU5MzI4ODE5MTg3NjUyZGQ0YWEzMmJlM2U6ZmlsZV8wMDAwMDAwMGJmNjA3MWY4ODg2OTRkMTM5ZDQ5NDU5NyIsInRzIjoiMjA2MTEiLCJwIjoicHlpIiwiY2lkIjoiMSIsInNpZyI6ImZhNzY0MTg2ODZjNjI2MGY1NzIyOTg1NTA1NWQ3YmMzZTU1NzEyNGIwNThlZTdmNjczMDczYTk1ZGM2ODNlZGQiLCJ2IjoiMCIsImdpem1vX2lkIjpudWxsLCJjcyI6bnVsbCwiY2RuIjpudWxsLCJmbiI6bnVsbCwiY2QiOm51bGwsImNwIjpudWxsLCJtYSI6bnVsbH0="
+        alt="Ilustrasi"
+        style="max-width:500px; width:200%; height:auto;"
+    >
+</div>
+    
+
+<b>Prolog:</b><br><br>
+
+<p>
+Ing ruang kelas sawise jam pelajaran rampung, Bu Guru, Tiwi, lan Tyas lagi ngrembug babagan tugas proyek lingkungan ngenani cara nyuda emisi karbon supaya bumi tetep lestari.
+</p>
+
+<br>
+
+<b>Isi:</b><br><br>
+
+<div><b>Bu Guru:</b> "Para siswa, apa kowe kabeh ngerti yen srengenge saiki krasa panas banget, apa iki tandha-tandhane iklim global?"</div><br>
+
+<div><b>Tiwi:</b> "Iya bener, Bu Guru, kula ugi ngrasakake panas sing ora lumrah iki akhir-akhir iki."</div><br>
+
+<div><b>Tyas:</b> "Iki amarga akehe emisi karbon sing ana ing atmosfer kita, saengga bumi dadi panas, Bu."</div><br>
+
+<div><b>Bu Guru:</b> "Terus, miturut pamawase kowe kabeh, apa sing bisa kita lakoni kanggo ngurangi emisi karbon kasebut supaya alam tetep lestari?"</div><br>
+
+<div><b>Tiwi:</b> "Kula mikir, kita bisa wiwit nggunakake sepeda utawa mlaku yen jarak sing dituju cedhak, Bu."</div><br>
+
+<div><b>Tyas:</b> "Ide sing sae, nggunakake kendaraan umum utawa sepeda saged ngurangi polusi udara kanthi drastis."</div><br>
+
+<div><b>Bu Guru:</b> "Saliyane iku, apa kowe kabeh gelem ngurangi panganggone plastik sing ora perlu ing saben dinane?"</div><br>
+
+<div><b>Tiwi:</b> "Setuju, Bu, sampah plastik ingkang dibakar ugi ngetokake emisi ingkang mbebayani kangge lingkungan kita."</div><br>
+
+<div><b>Tyas:</b> "Kula ugi nate maos, nandur wit-witan ing omah bisa mbantu nyerep karbon dioksida ing udara."</div><br>
+
+<div><b>Bu Guru:</b> "Wah, bener banget, dadi ayo kita kampanye marang kanca liyane supaya nindakake tumindak cilik iki."</div><br>
+
+<div><b>Tiwi:</b> "Kula bakal ngajak kulawarga ing omah supaya wiwit misahake sampah lan nandur tanduran, Bu."</div><br>
+
+<div><b>Tyas:</b> "Bener, langkah cilik kaya iki yen ditindakake bareng-bareng bakal menehi dampak gedhe."</div><br>
+
+<div><b>Bu Guru:</b> "Ibu yakin yen masyarakat sadar, kondisi iklim kita bakal bisa dadi luwih apik maneh."</div><br>
+
+<div><b>Tiwi:</b> "Penting sanget menehi pangerten marang wong liya babagan pentinge njaga kelestarian alam."</div><br>
+
+<div><b>Tyas:</b> "Ayo kita wiwit saka awake dhewe, supaya lingkungan kita tetep asri lan seger diengoni."</div><br>
+
+<div><b>Bu Guru:</b> "Ibu seneng banget kita bisa rembugan babagan iki, muga-muga bisa dadi inspirasi kanggo kabeh."</div><br>
+
+<div><b>Tiwi:</b> "Inggih Bu, ayo kita terus tumindak nyata demi masa depan bumi sing luwih sehat."</div><br>
+
+<div><b>Tyas:</b> "Matur nuwun ya Bu Guru, mugi-mugi usaha cilik kita saged migunani kangge alam semesta."</div><br>
+
+<div><b>Bu Guru:</b> "Ayo, Ibu bakal terus ngelingake kowe lan kanca-kanca babagan iki."</div><br>
+
+<div><b>Tiwi:</b> "Inggih Bu, semangat terus kangge njaga bumi kita sing siji iki."</div><br>
+
+<div><b>Tyas:</b> "Ayo, bali menyang omah lan wiwit tumindak wiwit saiki."</div>
+
+<br>
+
+<b>Epilog:</b><br><br>
+
+<p>
+Sawise rampung ngobrol, Bu Guru, Tiwi, lan Tyas banjur pamitan kanthi tekad sing mantep kanggo miwiti owah-owahan cilik ing lingkungane dhewe-dhewe, sarta ngajak wong-wong ing saubengé supaya luwih peduli marang kelestarian alam kanggo masa depan.
+</p>
+
+
+
+`
+},
+
+};
+
+function masukWebsite(){
+
+let nama = document.getElementById("nama").value;
+let email = document.getElementById("email").value;
+let password = document.getElementById("password").value;
+
+if(nama==="" || email==="" || password===""){
+alert("Lengkapi data terlebih dahulu!");
+return;
+}
+
+document.getElementById("registerPage").style.display="none";
+document.getElementById("mainWebsite").style.display="block";
+
+showHome();
+
+}
+
+function showHome(){
+
+document.getElementById("content").innerHTML=`
+
+<div class="box">
+
+<h2>🏠 Home</h2>
+
+<p>
+🎉🎉Selamat datang di website <b>Carbon Footprint Calculator: Digital Solution for Green Earth🎉🎉</b>.
+<br><br>
+Website ini merupakan proyek pembelajaran yang mengintegrasikan 12 mata pelajaran untuk mempelajari jejak karbon, perubahan iklim, dan solusi digital untuk menjaga kelestarian lingkungan.
+</p>
+
+</div>
+
+`;
+
+}
+
+function showProfil(){
+
+document.getElementById("content").innerHTML=`
+
+<div class="box">
+
+<h2>👤 Profil Kelompok</h2>
+
+<p>
+
+Ketua Kelompok : Pratiwi febia nayli<br>
+Tugas : membuat mapel ipas dan pabp<br><br>
+
+Anggota 1 : Angel saputri laudya lestari<br>
+Tugas : membuat mapel bahasa indonesia dan bahasa inggris<br><br>
+
+Anggota 2 : Nur aini wahyu Novita<br>
+Tugas : membuat mapel sejarah dan informatika<br><br>
+
+Anggota 3 : sabrina fitria rahma<br>
+Tugas : membuat mapel mtk dan pp<br><br>
+
+Anggota 4 : syafa azzaena<br>
+Tugas : membuat mapel pjok dan bahasa jawa <br><br>
+
+Anggota 5 : Tyas wiji anjeli<br>
+Tugas : membuat mapel dpk dan seni budaya
+
+</p>
+
+</div>
+
+`;
+
+}
+
+function showMapel(){
+
+document.getElementById("content").innerHTML=`
+
+<div class="box">
+
+<h2>📚 Mata Pelajaran</h2>
+
+<p>Pilih salah satu mata pelajaran untuk melihat materi.</p>
+
+<br>
+
+<div class="grid">
+
+<div class="card" onclick="buka('pai')"><h3>PABP</h3></div>
+<div class="card" onclick="buka('ppkn')"><h3>PP</h3></div>
+<div class="card" onclick="buka('bindo')"><h3>Bahasa Indonesia</h3></div>
+<div class="card" onclick="buka('pjok')"><h3>PJOK</h3></div>
+<div class="card" onclick="buka('sejarah')"><h3>Sejarah</h3></div>
+<div class="card" onclick="buka('seni')"><h3>Seni Budaya</h3></div>
+<div class="card" onclick="buka('mtk')"><h3>Matematika</h3></div>
+<div class="card" onclick="buka('bing')"><h3>Bahasa Inggris</h3></div>
+<div class="card" onclick="buka('informatika')"><h3>Informatika</h3></div>
+<div class="card" onclick="buka('ipas')"><h3>IPAS</h3></div>
+<div class="card" onclick="buka('dpk')"><h3>DPK PPLG</h3></div>
+<div class="card" onclick="buka('bjawa')"><h3>Bahasa Jawa</h3></div>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+function buka(id){
+
+document.getElementById("content").innerHTML = `
+
+<div class="box">
+
+<h2>${materi[id].judul}</h2>
+
+${materi[id].isi}
+
+<br>
+
+<button class="back-btn" onclick="showMapel()">
+⬅ Kembali ke Mata Pelajaran
+</button>
+
+</div>
+
+`;
+
+if(id==="dpk"){
+    initDPK();
+}
+
+}
+
+function hitungEmisi(){
+
+let emisiMotor = 5 * 0.12;
+let emisiJalan = 0;
+let selisih = emisiMotor - emisiJalan;
+
+document.getElementById("hasilEmisi").innerHTML =
+"<b>Hasil Perhitungan:</b><br><br>" +
+"Emisi kendaraan bermotor (5 km) = " +
+emisiMotor.toFixed(2) + " kg CO₂<br>" +
+"Emisi berjalan kaki/bersepeda = " +
+emisiJalan.toFixed(2) + " kg CO₂<br>" +
+"<b>Selisih emisi = " +
+selisih.toFixed(2) + " kg CO₂</b>";
+
+}
+
+let waktu = 2700;
+let interval;
+
+function mulaiTimer(){
+
+clearInterval(interval);
+
+waktu = 2700;
+
+interval = setInterval(function(){
+
+let menit = Math.floor(waktu/60);
+let detik = waktu%60;
+
+document.getElementById("timer").innerHTML =
+String(menit).padStart(2,"0")
++ ":" +
+String(detik).padStart(2,"0");
+
+if(waktu <= 0){
+clearInterval(interval);
+alert("Waktunya stretching selama 2 menit!");
+}
+
+waktu--;
+
+},1000);
+
+}
+
+let nomorMtk = 1;
+
+function hitungEmisiMtk(){
+
+let kendaraan =
+parseFloat(document.getElementById("kendaraan").value);
+
+let listrik =
+parseFloat(document.getElementById("listrikMtk").value);
+
+if(isNaN(kendaraan) || isNaN(listrik)){
+alert("Masukkan semua data terlebih dahulu!");
+return;
+}
+
+let emisi = (kendaraan * 2.5) + (listrik * 0.85);
+
+document.getElementById("hasilMtk").innerHTML =
+"<b>Total Emisi Karbon:</b> " +
+emisi.toFixed(2) +
+" kg CO₂";
+
+let tabel = document.getElementById("tabelDataMtk");
+
+tabel.innerHTML += `
+<tr>
+<td>${nomorMtk}</td>
+<td>${kendaraan}</td>
+<td>${listrik}</td>
+<td>${emisi.toFixed(2)} kg CO₂</td>
+</tr>
+`;
+
+nomorMtk++;
+}
+
+const EMISI = {
+            transportasi: {
+                mobil: 0.21,        // per km
+                motor: 0.11,        // per km
+                umum: 0.04,         // per km 
+                pesawat: { pendek: 0.255 * 500, sedang: 0.255 * 1250, panjang: 0.255 * 3000}
+                // emisi per penerbangan (jarak estimasi)
+            },
+            energi: {
+            listrik: 0.87,      // per kwh
+            lpg: 2.98,          // per kg (1 tabung 3kg)
+            kayu: 1.73          // per kg (tidak digunakan di slider, opsional)
+        },
+        makanan: {
+            sapi: 27,           // per kg
+            ayam: 6.9,          // per kg
+            nabati: 2,          // per kg (opsional)
+            susu: 3.2           // per kg (1 porsi 250ml = 0.25kg)
+        },
+        belanja: {
+            pakaian: 25,         // per item
+            elektronik: 300,     // per item
+            sampahPlastik: 6     // per kg
+        }
+    };
+    
+    function analisis(){
+
+let km = parseFloat(document.getElementById("jarak").value);
+
+if(isNaN(km) || km <= 0){
+    alert("Masukkan jarak yang valid!");
+    return;
+}
+
+let data = [
+{
+nama:"Jalan Kaki / Bersepeda",
+emisi:0
+},
+{
+nama:"Sepeda Motor (Bensin)",
+emisi:km * 75
+},
+{
+nama:"Mobil Pribadi (Bensin)",
+emisi:km * 192
+}
+];
+
+let total = data.reduce((a,b)=>a+b.emisi,0);
+
+let html="";
+
+data.forEach(item=>{
+
+let persen = total===0 ? 0 :
+((item.emisi/total)*100).toFixed(1);
+
+let tingkat="Rendah";
+let kelas="rendah";
+
+if(item.emisi > 1000){
+tingkat="Sedang";
+kelas="sedang";
+}
+
+if(item.emisi > 3000){
+tingkat="Tinggi";
+kelas="tinggi";
+}
+
+html += `
+<tr>
+<td>${item.nama}</td>
+<td>${item.emisi.toFixed(0)}</td>
+<td>${persen}%</td>
+<td class="${kelas}">${tingkat}</td>
+</tr>
+`;
+});
+
+document.getElementById("hasil").innerHTML = html;
+}
+
+function pilihSatu(aktif, lainnya){
+    if(document.getElementById(aktif).checked){
+        document.getElementById(lainnya).checked = false;
+    }
+}
+
+function pilihSatu(aktif, lainnya){
+if(document.getElementById(aktif).checked){
+document.getElementById(lainnya).checked = false;
+}
+}
+    
+
+        // Helper: ambil nilai input
+        function getValue(id) {
+            return parseFloat(document.getElementById(id).value);
+        }
+
+        // Update slider labels
+        function bindSliderLabel (sliderId, labelId, suffix='') {
+            const slider = document.getElementById(sliderId);
+            const label = document.getElementById(labelId);
+            if (slider && label) {
+                const update = () => { label.innerText = slider.value + suffix; };
+                slider.addEventListener('input', update);
+                update();
+            }
+        }
+
+        function initDPK(){
+        // Inisialisasi semua slider
+        bindSliderLabel('jarakTempuh', 'jarakTempuhValue', ' km');
+        bindSliderLabel('frekuensiUmum', 'frekuensiUmumValue', ' hari');
+        bindSliderLabel('listrik', 'listrikValue', ' kwh');
+        bindSliderLabel('lpg', 'lpgValue', ' tabung');
+        bindSliderLabel('penghuni', 'penghuniValue', ' org');
+        bindSliderLabel('dagingSapi', 'dagingSapiValue',' porsi');
+        bindSliderLabel('ayam', 'ayamValue', ' porsi');
+        bindSliderLabel('susu', 'susuValue', ' porsi');
+        bindSliderLabel('pakaian', 'pakaianValue', ' item');
+        bindSliderLabel('elektronik', 'elektronikValue', ' item');
+        bindSliderLabel('sampah', 'sampahValue', ' kg');
+
+        // Navigasi step
+        const stepBtns = document.querySelectorAll('.step-btn'); 
+        const stepContents = document.querySelectorAll('.step-content');
+        const nextBtns = document.querySelectorAll('.next-btn');
+        const prevBtns = document.querySelectorAll('.prev-btn');
+        const calculateBtn = document.querySelector('.calculate-btn');
+        const resetBtn = document.querySelector('.reset-btn');
+        const resultsDiv = document.getElementById('results');
+
+        function showStep(stepNumber) {
+            stepContents.forEach(content => content.classList.remove('active'));
+            document.getElementById(`step${stepNumber}`).classList.add('active');
+            stepBtns.forEach(btn => {
+                if (parseInt(btn.dataset.step) === stepNumber) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+             });
+        }
+
+        nextBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const nextStep = 
+        parseInt(btn.dataset.next);
+                if (nextStep) showStep(nextStep);
+            });
+        });
+
+        prevBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const prevStep = parseInt(btn.dataset.prev);
+                if (prevStep) showStep (prevStep);
+            });
+        });
+
+        stepBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const step = parseInt(btn.dataset.step);
+                showStep(step);
+            });
+        });
+
+        document.getElementById('frekuensiPesawat')
+.addEventListener('input', function() {
+    document.getElementById('frekuensiPesawatValue').textContent = this.value;
+});
+
+        // Fungsi perhitungan utama
+        function hitungJejakKarbon() {
+            //--- TRANSPORTASI ---
+            const jarakHarian = getValue('jarakTempuh');
+            const jenis = document.getElementById('jenisKendaraan').value;
+            let emisiPerKm = jenis === 'mobil'? EMISI.transportasi.mobil: EMISI.transportasi.motor;
+            let co2KendaraanPribadiTahunan = jarakHarian * emisiPerKm * 365;
+
+            const frekUmumHariPerMinggu = getValue('frekuensiUmum');
+            // Asumsi rata2 jarak sekali naik transport umum 10 km
+            const jarakUmumPerHari = 10;
+            let co2UmumTahunan = frekUmumHariPerMinggu * jarakUmumPerHari *
+            EMISI.transportasi.umum * 52;
+
+            const frekPesawatTahun = getValue('frekuensiPesawat');
+            const jarakPesawatType = document.getElementById('jarakPenerbangan').value;
+            let emisiPerPenerbangan = 0;
+            if (jarakPesawatType === 'pendek') emisiPerPenerbangan =
+            EMISI.transportasi.pesawat.pendek;
+            else if (jarakPesawatType === 'sedang') emisiPerPenerbangan =
+            EMISI.transportasi.pesawat.sedang;
+            else emisiPerPenerbangan = EMISI.transportasi.pesawat.panjang;
+            let co2PesawatTahunan = frekPesawatTahun * emisiPerPenerbangan;
+            
+            let totalTransportasi = co2KendaraanPribadiTahunan + co2UmumTahunan
+            + co2PesawatTahunan;
+
+            //--- ENERGI RUMAH ---
+            let listrikBulananKwh = getValue('listrik');
+            let co2ListrikTahunan = listrikBulananKwh * EMISI.energi.listrik * 12; 
+
+            let lpgTabungPerBulan = getValue('lpg');
+            // 1 tabung = 3 kg LPG
+            let co2LpgTahunan = lpgTabungPerBulan * 3 * EMISI.energi.lpg * 12;
+
+            let jumlahPenghuni = getValue('penghuni');
+            // Bagi emisi energi per orang karena dihitung per individu (default share)
+            let totalEnergiPerOrang = (co2ListrikTahunan + co2LpgTahunan) / jumlahPenghuni;
+
+            //--- MAKANAN ---
+            // Konversi porsi ke kg: 1 porsi daging 200g 0.2kg, 1 porsi susu 250ml 0.25kg
+            let porsiSapiMinggu = getValue('dagingSapi');
+            let kgSapiTahun = porsiSapiMinggu * 0.2 * 52;
+            let co2Sapi = kgSapiTahun * EMISI.makanan.sapi;
+
+            let porsiAyamMinggu = getValue('ayam');
+            let kgAyamTahun = porsiAyamMinggu * 0.2 * 52; 
+            let co2Ayam = kgAyamTahun * EMISI.makanan.ayam;
+
+            let porsiSusuHari = getValue('susu');
+            let kgSusuTahun = porsiSusuHari * 0.25 * 365;
+            let co2Susu = kgSusuTahun * EMISI.makanan.susu;
+
+            // Makanan nabati diasumsikan 2kg CO2/kg,
+            // asumsi konsumsi dasar sayur/buah = 1kg/hari (2kg CO2/hari)
+            // Tetapi hanya untuk perbandingan opsional?
+            // Di dalam spesifikasi tidak disebut jumlah nabati, kita abaikan agar tidak double.
+            // Fokus ke 3 input (sapi, ayam, susu) sudah mewakili makanan utama.
+            let totalMakanan = co2Sapi + co2Ayam + co2Susu;
+
+            //--- BELANJA ---
+            let pakaianPerTahun = getValue('pakaian');
+            let co2Pakaian = pakaianPerTahun * EMISI.belanja.pakaian;
+
+            let elektronikPerTahun = getValue('elektronik');
+            let co2Elektronik = elektronikPerTahun * EMISI.belanja.elektronik;
+            
+            let sampahMingguKg = getValue('sampah');
+            let co2SampahTahunan = sampahMingguKg * EMISI.belanja.sampahPlastik* 52;
+
+            let totalBelanja = co2Pakaian + co2Elektronik + co2SampahTahunan;
+
+            // GRAND TOTAL
+            let grandTotal = totalTransportasi + totalEnergiPerOrang + totalMakanan + totalBelanja;
+
+            // Update DOM
+            document.getElementById('co2Transport').innerText = Math.round(totalTransportasi)
+            .toLocaleString() + ' kg CO2/tahun';
+            document.getElementById('co2Energi').innerText = Math.round(totalEnergiPerOrang)
+            .toLocaleString() + ' kg CO2/tahun';
+            document.getElementById('co2Makanan').innerText = Math.round(totalMakanan)
+            .toLocaleString() + ' kg CO2/tahun';
+            document.getElementById('co2Belanja').innerText = Math.round(totalBelanja)
+            .toLocaleString() + ' kg CO2/tahun';
+            document.getElementById('totalCO2').innerText = Math.round(grandTotal).toLocaleString();
+
+            // Level dan perbandingan
+            let levelText = '';
+            let levelClass = '';
+            if (grandTotal < 3000) { levelText = 'Rendah (Emisi rendah)'; levelClass = 'level-rendah'; }
+            else if (grandTotal >= 3000 && grandTotal < 7500) {levelText = 'Sedang';
+            levelClass = 'level-sedang';}
+            else if (grandTotal >= 7500 && grandTotal <= 12000) {levelText = 'Tinggi';
+            levelClass = 'level-tinggi'; }
+            else { levelText = 'Sangat Tinggi'; levelClass = 'level-sangat-tinggi';}
+
+            const levelDiv = document.getElementById('levelIndicator');
+            levelDiv.innerHTML = `<span class="${levelClass}">Level: ${levelText}</span>`;
+
+            const rataIndonesia = 7500;
+            const rataGlobal = 4000;
+            let bandingIndo = grandTotal > rataIndonesia ? `${Math.round((grandTotal/rataIndonesia - 1) 
+            *100)}% lebih tinggi` : `${Math.round((1 - grandTotal/rataIndonesia)*100)}% lebih rendah`; 
+            let bandingGlobal = grandTotal > rataGlobal ? `${Math.round((grandTotal/rataGlobal - 1) 
+            *100)}% lebih tinggi` : `${Math.round((1 - grandTotal/rataGlobal)*100)}% lebih rendah`;
+
+            document.getElementById('comparison').innerHTML =`
+                <p>Perbandingan: Rata-rata Indonesia (rerata 7.500 kg/tahun): ${bandingIndo}</p>
+                <p>Rata-rata Global (rerata 4.000 kg/tahun): ${bandingGlobal}</p>
+            `;
+
+            // Tampilkan hasil dan sembunyikan step
+            document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+            resultsDiv.style.display = 'block';
+        }
+
+        calculateBtn.addEventListener('click', () => {
+             hitungJejakKarbon();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            // Reset semua input ke nilai default
+            document.getElementById('jarakTempuh').value = 0;
+            document.getElementById('frekuensiUmum').value = 0;
+            document.getElementById('frekuensiPesawat').value = 0;
+            document.getElementById('listrik').value = 0;
+            document.getElementById('lpg').value = 0;
+            document.getElementById('penghuni').value = 1;
+            document.getElementById('dagingSapi').value = 0;
+            document.getElementById('ayam').value = 0;
+            document.getElementById('susu').value = 0;
+            document.getElementById('pakaian').value = 0;
+            document.getElementById('elektronik').value = 0;
+            document.getElementById('sampah').value = 0;
+            document.getElementById('jenisKendaraan').value = 'mobil';
+            document.getElementById('jarakPenerbangan').value = 'pendek';
+            document.getElementById('polaMakan').value = 'omnivora';
+            // refresh semua label
+            const events = ['input', 'change'];
+            const allSliders = document.querySelectorAll('input[type="range"], input[type="number"]');
+            allSliders.forEach(slider => {
+                events.forEach(ev => {
+                    slider.dispatchEvent(new Event(ev));
+                });
+            });
+            resultsDiv.style.display = 'none';
+            showStep(1);
+
+            
+
+        });
+    }
+showHome();
+
+</script>
+
+</body>
+</html>
